@@ -92,7 +92,7 @@ pytest -q   # 単体テスト・招待ゲートと同意画面・3ページの�
 | `app.py` / `app_bi_dashboard.py` / `app_compare_dashboard.py` | 各ページ |
 | `data_loader.py` / `charts.py` / `guide_renderer.py` / `compare_logic.py` | データ読み込み・チャート描画・ガイド表示・比較計算 |
 | `a5_backfill_v3.py` | SEC EDGAR から Form 4 を取り込み `insider.db` を更新するスクリプト（GitHub Actions から実行） |
-| `insider_store.py` | `insider_trades` への書き込み。`UNIQUE(accession, line_no)`（受付番号＋書類内の行番号）で、同じ書類を何度流しても行が増えない。既存の DB の移行（共同提出の書類が提出者 URL ごとに重複して入った分の削除）も取り込みの最初に行う |
+| `insider_store.py` | `insider_trades` への書き込み。`UNIQUE(accession, line_no)`（受付番号＋書類内の行番号）で、同じ書類を何度流しても行が増えない。既存の DB の移行（共同提出の書類が提出者 URL ごとに重複して入った分の削除）も取り込みの最初に行う。訂正（Form 4/A）・中身が同じ再提出は両方の行を残し、`amends_accession`・`amendment_kind`・`superseded_by`・`is_superseded` の印を付ける（置き換えられた側は集計に入れない） |
 | `deep_link.py` | メールからの深いリンク（`?ticker=`）でその銘柄を選んだ状態で開く |
 | `digest.py` | 毎朝のメール「昨夜のインサイダー大口買い Top5」を作って配信（`.github/workflows/daily_digest.yml` から実行） |
 | `filing_links.py` / `filing_links.json` | Form 4 の原典リンク（表示用 HTML）を一度だけ解決して保存。未解決は発行体の Form 4 一覧に落とす。既存分は `.github/workflows/backfill_filing_links.yml`（手動・時間予算付き・続きから再開）で埋める |

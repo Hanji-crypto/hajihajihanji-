@@ -21,6 +21,19 @@ UNIQUE(accession, line_no) の索引を張り、INSERT OR IGNORE で入れる。
    （古い取り込みが書類内の同値の行を落とした写しがあり、多い方が原本に一致する。同数なら先に入った方）。
 3. 残った行に accession と line_no（id 順）を入れ、一意の索引を張る。
 insider_trades_backup_* などほかの表には触らない。
+
+■ 訂正（Form 4/A）と再提出（link_amendments）
+同じ取引が別の受付番号でもう一度出ることがある。どちらの行も消さずに残し、印を付ける。
+- form_type        : "4" / "4/A"（取り込み時の EDGAR の書式。分からない古い行は NULL）
+- amends_accession : この書類が訂正・再提出している元の書類の受付番号
+- amendment_kind   : "4/A"（訂正）/ "refiled"（中身が同じ書類の再提出）
+- superseded_by    : この行を置き換えた書類の受付番号
+- is_superseded    : 1 なら置き換えられた側。金額の集計（data_quality.clean_trades）では数えない
+規則（同じ発行体 CIK・同じ内部者の、先に出た書類だけを元とみなす。提出日→受付番号の順）:
+- 4/A: 取引日が重なる、いちばん新しい先の書類が元。元の行のうち 4/A に出てくる取引日の行だけを置き換える
+  （4/A が一部の取引だけを直す時に、直していない行まで消さないため）。
+- 再提出: 4/A でなくても、取引の中身（取引日・単価・株数の組）が先の書類とまったく同じなら再提出。元の行をすべて置き換える。
+連鎖（元 → 4/A → 2 通目の 4/A）は、いちばん新しいものだけが数えられる。
 """
 from __future__ import annotations
 
@@ -33,7 +46,15 @@ TABLE = "insider_trades"
 UNIQUE_INDEX = "ux_insider_trades_accession_line"
 INSERT_COLUMNS = (
     "filing_date", "insider", "position", "ticker", "company", "cik",
-    "avg_price", "buy_date", "total_shares", "total_value", "filing_url", "accession", "line_no",
+    "avg_price", "buy_date", "total_shares", "total_value", "filing_url", "accession", "line_no", "form_type",
+)
+AMENDMENT = "4/A"
+REFILED = "refiled"
+# migrate で足す列（名前, 型）。古い DB にも順に足す
+ADDED_COLUMNS = (
+    ("accession", "TEXT"), ("line_no", "INTEGER"),
+    ("form_type", "TEXT"), ("amends_accession", "TEXT"), ("amendment_kind", "TEXT"),
+    ("superseded_by", "TEXT"), ("is_superseded", "INTEGER NOT NULL DEFAULT 0"),
 )
 
 CREATE_TABLE = f"""
@@ -51,7 +72,12 @@ CREATE TABLE IF NOT EXISTS {TABLE} (
     total_value REAL,
     filing_url TEXT,
     accession TEXT,
-    line_no INTEGER
+    line_no INTEGER,
+    form_type TEXT,
+    amends_accession TEXT,
+    amendment_kind TEXT,
+    superseded_by TEXT,
+    is_superseded INTEGER NOT NULL DEFAULT 0
 )
 """
 
@@ -87,7 +113,7 @@ def migrate(conn: sqlite3.Connection, vacuum: bool = True) -> dict:
     """既存の DB を一意のキーつきに移行する（済んでいれば何もしない）。消した行数などを返す。"""
     conn.execute(CREATE_TABLE)
     cols = _columns(conn)
-    for col, typ in (("accession", "TEXT"), ("line_no", "INTEGER")):
+    for col, typ in ADDED_COLUMNS:
         if col not in cols:
             conn.execute(f"ALTER TABLE {TABLE} ADD COLUMN {col} {typ}")
 
@@ -135,10 +161,11 @@ def existing_accessions(conn: sqlite3.Connection) -> set[str]:
 
 
 def insert_filing(conn: sqlite3.Connection, *, filing_date, insider, position, ticker, company, cik,
-                  filing_url, accession, rows) -> int:
+                  filing_url, accession, rows, form_type=None) -> int:
     """1 通の書類の買いの明細を入れる。同じ書類が入っていれば何も足さない。入れた行数を返す。
 
     rows: [{"price", "buy_date", "shares", "value"}, ...]（data_quality.purchase_rows の結果。並びが line_no になる）
+    form_type: EDGAR の書式（"4" / "4/A"）。訂正の判定（link_amendments）に使う。
     """
     acc = accession or accession_key(filing_url)
     placeholders = ", ".join("?" * len(INSERT_COLUMNS))
@@ -147,11 +174,108 @@ def insert_filing(conn: sqlite3.Connection, *, filing_date, insider, position, t
         f"INSERT OR IGNORE INTO {TABLE} ({', '.join(INSERT_COLUMNS)}) VALUES ({placeholders})",
         [
             (str(filing_date), insider, position, ticker, company, cik,
-             r["price"], r["buy_date"], r["shares"], r["value"], filing_url, acc, i)
+             r["price"], r["buy_date"], r["shares"], r["value"], filing_url, acc, i, form_type)
             for i, r in enumerate(rows)
         ],
     )
     return conn.total_changes - before
+
+
+def rows_without_form_type(conn: sqlite3.Connection) -> tuple[str, str] | None:
+    """form_type が分からない行の提出日の範囲（無ければ None）。"""
+    lo, hi = conn.execute(
+        f"SELECT MIN(substr(filing_date, 1, 10)), MAX(substr(filing_date, 1, 10)) FROM {TABLE} "
+        "WHERE form_type IS NULL AND filing_date IS NOT NULL").fetchone()
+    return (lo, hi) if lo else None
+
+
+def set_form_types(conn: sqlite3.Connection, amendment_accessions: set[str], since: str, until: str) -> int:
+    """form_type が分からない行（since〜until の提出分）に、4/A の受付番号の一覧から "4/A" か "4" を入れる。"""
+    acc = sorted(amendment_accessions)
+    conn.execute("CREATE TEMP TABLE IF NOT EXISTS _amend (accession TEXT PRIMARY KEY)")
+    conn.execute("DELETE FROM _amend")
+    conn.executemany("INSERT OR IGNORE INTO _amend VALUES (?)", ((a,) for a in acc))
+    before = conn.total_changes
+    conn.execute(
+        f"UPDATE {TABLE} SET form_type = CASE WHEN accession IN (SELECT accession FROM _amend) THEN ? ELSE '4' END "
+        "WHERE form_type IS NULL AND substr(filing_date, 1, 10) BETWEEN ? AND ?", (AMENDMENT, since, until))
+    conn.execute("DROP TABLE _amend")
+    conn.commit()
+    return conn.total_changes - before
+
+
+def _norm_name(v) -> str:
+    return " ".join(str(v or "").upper().split())
+
+
+def compute_amendments(conn: sqlite3.Connection) -> dict[int, tuple]:
+    """行 id → (amends_accession, amendment_kind, superseded_by, is_superseded) のあるべき値（規則はモジュールの説明）。"""
+    filings: dict[str, dict] = {}
+    for rid, acc, fd, cik, insider, bd, price, shares, form in conn.execute(
+            f"SELECT id, accession, filing_date, cik, insider, buy_date, avg_price, total_shares, form_type "
+            f"FROM {TABLE} WHERE accession IS NOT NULL ORDER BY id"):
+        f = filings.setdefault(acc, {"date": str(fd or "")[:10], "group": (str(cik or ""), _norm_name(insider)),
+                                     "form": form, "rows": []})
+        f["rows"].append((rid, str(bd or "")[:10], price, shares))
+
+    groups: dict[tuple, list[str]] = defaultdict(list)
+    for acc, f in filings.items():
+        groups[f["group"]].append(acc)
+
+    state = {rid: (None, None, None, 0) for f in filings.values() for rid, *_ in f["rows"]}
+    for accs in groups.values():
+        if len(accs) < 2:
+            continue
+        accs.sort(key=lambda a: (filings[a]["date"], a))
+        for i, acc in enumerate(accs):
+            new = filings[acc]
+            dates = {r[1] for r in new["rows"]}
+            content = sorted((r[1], r[2] if r[2] is not None else -1.0, r[3]) for r in new["rows"])
+            original, kind, covered, replaced = None, None, None, []
+            if new["form"] == AMENDMENT:
+                overlap = [p for p in accs[:i] if dates & {r[1] for r in filings[p]["rows"]}]
+                originals = [p for p in overlap if filings[p]["form"] != AMENDMENT] or overlap
+                if originals:
+                    # 元は 4/A でない書類（SEC の dateOfOriginalSubmission が指す書類）。同じ元を直した先の 4/A も置き換える
+                    original, kind, covered = originals[-1], AMENDMENT, dates
+                    replaced = [original] + [p for p in overlap if filings[p].get("amends") == original]
+            else:
+                for prev in reversed(accs[:i]):
+                    old = filings[prev]
+                    if sorted((r[1], r[2] if r[2] is not None else -1.0, r[3]) for r in old["rows"]) == content:
+                        original, kind, covered, replaced = prev, REFILED, None, [prev]
+                        break
+            if original is None:
+                continue
+            new["amends"] = original
+            for rid, *_ in new["rows"]:
+                _, _, by, sup = state[rid]
+                state[rid] = (original, kind, by, sup)
+            for prev in replaced:
+                for rid, bd, *_ in filings[prev]["rows"]:
+                    if covered is None or bd in covered:
+                        amends, k, _, _ = state[rid]
+                        state[rid] = (amends, k, acc, 1)
+    return state
+
+
+def link_amendments(conn: sqlite3.Connection) -> dict:
+    """訂正・再提出の印を付け直す（冪等。値が変わる行だけ書き換える）。集計を返す。"""
+    want = compute_amendments(conn)
+    have = {rid: (a, k, b, s) for rid, a, k, b, s in conn.execute(
+        f"SELECT id, amends_accession, amendment_kind, superseded_by, is_superseded FROM {TABLE}")}
+    changes = [(*v, rid) for rid, v in want.items() if have.get(rid) != v]
+    conn.executemany(
+        f"UPDATE {TABLE} SET amends_accession = ?, amendment_kind = ?, superseded_by = ?, is_superseded = ? "
+        "WHERE id = ?", changes)
+    conn.commit()
+    stats = conn.execute(
+        f"SELECT COUNT(DISTINCT CASE WHEN amendment_kind = ? THEN accession END), "
+        f"COUNT(DISTINCT CASE WHEN amendment_kind = ? THEN accession END), "
+        f"SUM(is_superseded), COALESCE(SUM(CASE WHEN is_superseded = 1 THEN total_value END), 0) FROM {TABLE}",
+        (AMENDMENT, REFILED)).fetchone()
+    return {"changed_rows": len(changes), "amendments": stats[0], "refiled": stats[1],
+            "superseded_rows": int(stats[2] or 0), "superseded_value": float(stats[3])}
 
 
 if __name__ == "__main__":

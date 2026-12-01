@@ -185,7 +185,8 @@ for start_dt, end_dt in windows:
                 # 書類ごとに入れる（UNIQUE(accession, line_no) + INSERT OR IGNORE。同じ書類を2回流しても増えない）
                 inserted = insider_store.insert_filing(
                     conn, filing_date=f.filing_date, insider=insider, position=position, ticker=ticker,
-                    company=company, cik=cik, filing_url=filing_url, accession=accession, rows=rows)
+                    company=company, cik=cik, filing_url=filing_url, accession=accession, rows=rows,
+                    form_type=getattr(f, "form", None))
                 saved_segment += inserted
                 saved_total += inserted
                 pending_commit += inserted
@@ -213,6 +214,29 @@ for start_dt, end_dt in windows:
         print(f"  ❌ 期間エラー: {e}")
         fatal_error = f"{type(e).__name__}: {e}"
         continue
+
+# --- 訂正（4/A）と再提出の印（insider_store.link_amendments）---
+# 書式（form_type）が分からない古い行は、EDGAR の索引から 4/A の受付番号を取って埋める（一度だけ。失敗したら次回）。
+# 朝のメールの取り込み（--current）は送信を遅らせないよう埋めない（毎日の自動更新が埋めてコミットする）。
+form_type_filled = 0
+if not args.current:
+    try:
+        span = insider_store.rows_without_form_type(conn)
+        if span:
+            print(f"\n📝 書式（4 / 4/A）の分からない行を埋めます: 提出日 {span[0]} 〜 {span[1]}")
+            amendment_list = get_filings(form="4/A", filing_date=f"{span[0]}:{span[1]}")
+            amended = {str(x.accession_no) for x in (amendment_list or []) if str(getattr(x, "form", "")) == "4/A"}
+            form_type_filled = insider_store.set_form_types(conn, amended, *span)
+            print(f"   -> {form_type_filled:,} 行（4/A の書類 {len(amended):,} 件の一覧と照合）")
+    except Exception as e:
+        print(f"  ⚠️ 書式の埋め戻しに失敗（次回やり直す）: {type(e).__name__}: {e}")
+amendments = None
+try:
+    amendments = insider_store.link_amendments(conn)
+    print(f"\n🔁 訂正 {amendments['amendments']:,} 件 / 再提出 {amendments['refiled']:,} 件。"
+          f"置き換えられた行 {amendments['superseded_rows']:,}（${amendments['superseded_value']:,.0f}）は集計に入れない")
+except Exception as e:
+    print(f"  ⚠️ 訂正・再提出の印付けに失敗: {type(e).__name__}: {e}")
 
 # --- 原典リンク(filing_links.json): 今回の期間の書類の Form 4 表示用 HTML を解決して追記する ---
 # insider.db は書き換えない。時間予算の残りの範囲で行い、残りは次回（または backfill_filing_links.yml）が続きから埋める。
@@ -247,6 +271,10 @@ if summary_path:
              "| 期間 | 開示件数 | 保存 | 小口スキップ | 状態 |", "|---|--:|--:|--:|---|"]
     for a, b, n, sv, sk, st in window_stats:
         lines.append(f"| {a} 〜 {b} | {n:,} | {sv:,} | {sk:,} | {st} |")
+    if amendments:
+        lines += ["", f"- 訂正（4/A）{amendments['amendments']:,} 件 / 再提出 {amendments['refiled']:,} 件。"
+                      f"置き換えられた行 {amendments['superseded_rows']:,}（${amendments['superseded_value']:,.0f}）は集計に入れない"
+                      + (f"（書式を埋めた行 {form_type_filled:,}）" if form_type_filled else "")]
     if links_result:
         lines += ["", f"- 原典リンク（filing_links.json）: 解決 {links_result['resolved']:,} 件"
                       f" / 開けなかった {links_result['failed']:,} 件 / 残り {links_result['remaining']:,} 件"]
