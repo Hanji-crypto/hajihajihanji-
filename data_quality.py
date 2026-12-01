@@ -44,6 +44,7 @@ REASON_LABELS = {
     "invalid_ticker": "ティッカー無効（NONE・N/A など）",
     "duplicate_filing": "同じ書類の重複",
     "superseded": "訂正（4/A）・再提出で置き換えられた書類の行",
+    "same_trade": "同じ取引を別の報告者が出した書類の行（代表の1行だけ数える）",
     "missing_value": "価格・株数・金額の欠損",
     "price_too_high": f"1株 ${MAX_SHARE_PRICE:,.0f} 超（価格欄の誤記）",
     "value_too_large": f"1行 ${MAX_ROW_VALUE / 1e9:,.0f}B 超（単位の誤り）",
@@ -153,6 +154,12 @@ def clean_trades(df: pd.DataFrame) -> tuple[pd.DataFrame, QualityReport]:
         report.excluded["superseded"] = int(sup.sum())
         out = out[~sup]
 
+    # 2c. 同じ取引を別の報告者（ファンドと運用会社・送り込まれた取締役など）が出した書類の、代表以外の行（same_trade.py）
+    if "is_duplicate_report" in out.columns:
+        dup_rep = pd.to_numeric(out["is_duplicate_report"], errors="coerce").fillna(0).astype(int) == 1
+        report.excluded["same_trade"] = int(dup_rep.sum())
+        out = out[~dup_rep]
+
     for col in ("avg_price", "total_shares", "total_value"):
         out[col] = pd.to_numeric(out[col], errors="coerce")
 
@@ -239,13 +246,34 @@ def ads_ratio_from_footnotes(text: str | None) -> int | None:
     return n if n > 1 else None
 
 
-def purchase_rows(purchases: pd.DataFrame, ticker_raw, footnotes_text: str | None = None) -> tuple[list[dict], dict]:
+def ownership_fields(r, footnotes=None) -> dict:
+    """明細1行の保有形態: ownership（D=直接 / I=間接）と ownership_note（保有形態の欄 + その行が参照する脚注の本文）。
+
+    footnotes は脚注 ID → 本文を引けるもの（edgartools の Footnotes など .get(id) を持つもの）。
+    """
+    di = str(r.get("DirectIndirect", "") or "").strip().upper()[:1] or None
+    parts = [str(r.get("NatureOfOwnership", "") or "").strip()]
+    if footnotes is not None:
+        for fid in str(r.get("footnotes", "") or "").split():
+            try:
+                text = footnotes.get(fid.strip())
+            except Exception:
+                text = None
+            if text:
+                parts.append(" ".join(str(text).split()))
+    note = " | ".join(p for p in parts if p) or None
+    return {"ownership": di, "ownership_note": note}
+
+
+def purchase_rows(purchases: pd.DataFrame, ticker_raw, footnotes_text: str | None = None,
+                  footnotes=None) -> tuple[list[dict], dict]:
     """Form 4 の市場買い明細（edgartools の common_stock_purchases）を保存用の行にする。
 
     - ティッカーを正規化し、無効なら1行も返さない。
     - 価格が ADS 単位で株数が普通株単位の書類（脚注で判定）は、株数を ADS 数に直す。
     - row_problem() の基準に当たる行と、金額 $100 未満の行は除く。
-    戻り値: (行のリスト[{buy_date, shares, price, value}], 除いた理由 → 行数)
+    - footnotes（脚注 ID → 本文）を渡すと、行ごとの保有形態（ownership_fields）も付ける。
+    戻り値: (行のリスト[{buy_date, shares, price, value, ownership, ownership_note}], 除いた理由 → 行数)
     """
     skipped: dict[str, int] = {}
     ticker = normalize_ticker(ticker_raw)
@@ -267,7 +295,10 @@ def purchase_rows(purchases: pd.DataFrame, ticker_raw, footnotes_text: str | Non
         if problem:
             skipped[problem] = skipped.get(problem, 0) + 1
             continue
-        rows.append({"buy_date": str(r.get("Date", ""))[:10], "shares": shares, "price": price, "value": value})
+        row = {"buy_date": str(r.get("Date", ""))[:10], "shares": shares, "price": price, "value": value}
+        if "DirectIndirect" in purchases.columns:
+            row.update(ownership_fields(r, footnotes))
+        rows.append(row)
     return rows, skipped
 
 
@@ -280,8 +311,9 @@ def load_trades(db_path: str, columns: str = "*") -> tuple[pd.DataFrame, Quality
         if columns.strip() != "*":
             # 訂正・再提出で置き換えられた行を除くための列（ある DB だけ）。列を指定して読むページでも必ず読む
             have = {r[1] for r in conn.execute("PRAGMA table_info(insider_trades)")}
-            if "is_superseded" in have and "is_superseded" not in columns:
-                columns = f"{columns}, is_superseded"
+            for flag in ("is_superseded", "is_duplicate_report"):
+                if flag in have and flag not in columns:
+                    columns = f"{columns}, {flag}"
         df = pd.read_sql_query(f"SELECT {columns} FROM insider_trades", conn)
     finally:
         conn.close()

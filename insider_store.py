@@ -37,6 +37,7 @@ insider_trades_backup_* などほかの表には触らない。
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 from collections import defaultdict
 
@@ -47,6 +48,7 @@ UNIQUE_INDEX = "ux_insider_trades_accession_line"
 INSERT_COLUMNS = (
     "filing_date", "insider", "position", "ticker", "company", "cik",
     "avg_price", "buy_date", "total_shares", "total_value", "filing_url", "accession", "line_no", "form_type",
+    "ownership", "ownership_note", "reporters",
 )
 AMENDMENT = "4/A"
 REFILED = "refiled"
@@ -55,6 +57,9 @@ ADDED_COLUMNS = (
     ("accession", "TEXT"), ("line_no", "INTEGER"),
     ("form_type", "TEXT"), ("amends_accession", "TEXT"), ("amendment_kind", "TEXT"),
     ("superseded_by", "TEXT"), ("is_superseded", "INTEGER NOT NULL DEFAULT 0"),
+    # 同じ取引を別の報告者が出した書類（same_trade.py）
+    ("ownership", "TEXT"), ("ownership_note", "TEXT"), ("reporters", "TEXT"),
+    ("same_trade_as", "TEXT"), ("same_trade_basis", "TEXT"), ("is_duplicate_report", "INTEGER NOT NULL DEFAULT 0"),
 )
 
 CREATE_TABLE = f"""
@@ -161,12 +166,15 @@ def existing_accessions(conn: sqlite3.Connection) -> set[str]:
 
 
 def insert_filing(conn: sqlite3.Connection, *, filing_date, insider, position, ticker, company, cik,
-                  filing_url, accession, rows, form_type=None) -> int:
+                  filing_url, accession, rows, form_type=None, reporters=None) -> int:
     """1 通の書類の買いの明細を入れる。同じ書類が入っていれば何も足さない。入れた行数を返す。
 
     rows: [{"price", "buy_date", "shares", "value"}, ...]（data_quality.purchase_rows の結果。並びが line_no になる）
     form_type: EDGAR の書式（"4" / "4/A"）。訂正の判定（link_amendments）に使う。
+    reporters: 報告者 [(CIK, 名前), ...]。行の "ownership"（D/I）・"ownership_note"（保有形態と脚注）とあわせて、
+      別の報告者が同じ取引を出した書類の判定（same_trade.py）に使う。
     """
+    reporters_json = json.dumps([list(x) for x in reporters], ensure_ascii=False) if reporters else None
     acc = accession or accession_key(filing_url)
     placeholders = ", ".join("?" * len(INSERT_COLUMNS))
     before = conn.total_changes
@@ -174,7 +182,8 @@ def insert_filing(conn: sqlite3.Connection, *, filing_date, insider, position, t
         f"INSERT OR IGNORE INTO {TABLE} ({', '.join(INSERT_COLUMNS)}) VALUES ({placeholders})",
         [
             (str(filing_date), insider, position, ticker, company, cik,
-             r["price"], r["buy_date"], r["shares"], r["value"], filing_url, acc, i, form_type)
+             r["price"], r["buy_date"], r["shares"], r["value"], filing_url, acc, i, form_type,
+             r.get("ownership"), r.get("ownership_note"), reporters_json)
             for i, r in enumerate(rows)
         ],
     )

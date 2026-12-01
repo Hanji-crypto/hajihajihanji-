@@ -9,6 +9,7 @@ import os
 
 from data_quality import accession_from_url, normalize_ticker, purchase_rows
 import insider_store
+import same_trade
 
 # --daily: 日次更新用（直近数日のみ）/ 引数なし: 従来どおり過去6ヶ月をバックフィル
 parser = argparse.ArgumentParser()
@@ -161,7 +162,7 @@ for start_dt, end_dt in windows:
                 #    （ティッカー無効・ADS単位のずれ・価格欄の誤記・非現実的な金額は data_quality の基準で除く）
                 footnotes = getattr(obj, "footnotes", None)
                 footnotes_text = footnotes.text if footnotes is not None and hasattr(footnotes, "text") else None
-                rows, skipped = purchase_rows(purchases, obj.issuer.ticker, footnotes_text)
+                rows, skipped = purchase_rows(purchases, obj.issuer.ticker, footnotes_text, footnotes=footnotes)
                 for reason, n in skipped.items():
                     if reason != "too_small":
                         print(f"  ⚠️ 品質基準で除外({reason}): {obj.issuer.ticker} {n} 行 filing={filing_url}")
@@ -186,7 +187,7 @@ for start_dt, end_dt in windows:
                 inserted = insider_store.insert_filing(
                     conn, filing_date=f.filing_date, insider=insider, position=position, ticker=ticker,
                     company=company, cik=cik, filing_url=filing_url, accession=accession, rows=rows,
-                    form_type=getattr(f, "form", None))
+                    form_type=getattr(f, "form", None), reporters=same_trade.details_from_form4(obj)[0])
                 saved_segment += inserted
                 saved_total += inserted
                 pending_commit += inserted
@@ -238,6 +239,43 @@ try:
 except Exception as e:
     print(f"  ⚠️ 訂正・再提出の印付けに失敗: {type(e).__name__}: {e}")
 
+# --- 別の報告者が同じ取引を報告している書類（same_trade.py）---
+# 候補の組にある古い行の保有形態・報告者を原本から埋めてから（朝のメールの取り込みでは埋めない）、印を付け直す。
+SAME_TRADE_BACKFILL_MINUTES = 30
+same_trades = None
+same_trade_filled = 0
+if not args.current:
+    try:
+        todo = same_trade.accessions_to_backfill(conn)
+        if todo:
+            from edgar import find
+
+            stop_at = min(DEADLINE or float("inf"), time.time() + SAME_TRADE_BACKFILL_MINUTES * 60)
+            print(f"\n👥 同じ取引の候補で、保有形態・報告者の分からない書類 {len(todo):,} 件を原本から埋めます")
+            for acc, _url in todo:
+                if time.time() > stop_at:
+                    print("   -> 時間予算に達したので、残りは次回")
+                    break
+                try:
+                    filing = find(acc)
+                    form = filing.obj() if filing is not None else None
+                    if form is None:
+                        continue
+                    reporters, details = same_trade.details_from_form4(form)
+                    same_trade.apply_filing_details(conn, acc, reporters, details)
+                    same_trade_filled += 1
+                except Exception as e:
+                    print(f"  ⚠️ {acc}: {type(e).__name__}: {e}")
+            print(f"   -> {same_trade_filled:,} 件を埋めました")
+    except Exception as e:
+        print(f"  ⚠️ 保有形態の埋め戻しに失敗（次回やり直す）: {type(e).__name__}: {e}")
+try:
+    same_trades = same_trade.link_same_trades(conn)
+    print(f"👥 同じ取引の重複報告: {same_trades['duplicate_groups']:,} 組・{same_trades['duplicate_rows']:,} 行"
+          f"（${same_trades['duplicate_value']:,.0f}）は集計に入れない / 迷う組の印だけ {same_trades['possible_rows']:,} 行")
+except Exception as e:
+    print(f"  ⚠️ 同じ取引の印付けに失敗: {type(e).__name__}: {e}")
+
 # --- 原典リンク(filing_links.json): 今回の期間の書類の Form 4 表示用 HTML を解決して追記する ---
 # insider.db は書き換えない。時間予算の残りの範囲で行い、残りは次回（または backfill_filing_links.yml）が続きから埋める。
 # 失敗しても取り込みの結果には影響させない。
@@ -271,6 +309,11 @@ if summary_path:
              "| 期間 | 開示件数 | 保存 | 小口スキップ | 状態 |", "|---|--:|--:|--:|---|"]
     for a, b, n, sv, sk, st in window_stats:
         lines.append(f"| {a} 〜 {b} | {n:,} | {sv:,} | {sk:,} | {st} |")
+    if same_trades:
+        lines += ["", f"- 同じ取引を別の報告者が出した書類: {same_trades['duplicate_groups']:,} 組・"
+                      f"{same_trades['duplicate_rows']:,} 行（${same_trades['duplicate_value']:,.0f}）は集計に入れない"
+                      f" / 迷う組は印だけ {same_trades['possible_rows']:,} 行"
+                      + (f"（原本から埋めた書類 {same_trade_filled:,}）" if same_trade_filled else "")]
     if amendments:
         lines += ["", f"- 訂正（4/A）{amendments['amendments']:,} 件 / 再提出 {amendments['refiled']:,} 件。"
                       f"置き換えられた行 {amendments['superseded_rows']:,}（${amendments['superseded_value']:,.0f}）は集計に入れない"

@@ -162,11 +162,12 @@ def _fake_filings():
     ]
 
 
-def _run_ingest(tmp_path, monkeypatch):
+def _run_ingest(tmp_path, monkeypatch, filings=None):
+    filings = filings or _fake_filings
     fake = types.ModuleType("edgar")
     fake.set_identity = lambda *_: None
-    fake.get_filings = lambda **_: _fake_filings()
-    fake.get_current_filings = lambda **_: _fake_filings()
+    fake.get_filings = lambda **_: filings()
+    fake.get_current_filings = lambda **_: filings()
     monkeypatch.setitem(sys.modules, "edgar", fake)
     import filing_links
     monkeypatch.setattr(filing_links, "resolve_pending",
@@ -248,7 +249,8 @@ def test_real_db_migration_on_a_copy(tmp_path):
         "HAVING COUNT(*) != MAX(line_no) + 1 OR MIN(line_no) != 0)").fetchone()[0] == 0
     # 例に挙がった行: HOOD の Malka Meyer は各書類1行、ANT の Liddell は原本どおり3行、PLTR の Thiel はそのまま
     assert all(n == 1 for (n,) in conn.execute(
-        "SELECT COUNT(*) FROM insider_trades WHERE ticker = 'HOOD' AND insider = 'Malka Meyer' GROUP BY accession"))
+        "SELECT COUNT(*) FROM insider_trades WHERE ticker = 'HOOD' AND insider = 'Malka Meyer' "
+        "AND accession IN ('0001104659-26-068980', '0001104659-26-070232', '0001104659-26-071829') GROUP BY accession"))
     assert _count(conn, "accession = '0001221820-26-000005'") in (0, 3)
     assert _count(conn, "ticker = 'PLTR' AND insider LIKE '%Thiel%'") == thiel_before
     assert conn.execute("SELECT COUNT(*) FROM insider_trades_backup_20261007").fetchone()[0] == backup_before
