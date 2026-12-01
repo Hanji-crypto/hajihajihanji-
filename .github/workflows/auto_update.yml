@@ -70,7 +70,12 @@ jobs:
           recent = c.execute(
               "SELECT filing_date, COUNT(DISTINCT filing_url), COUNT(*) FROM insider_trades "
               "GROUP BY filing_date ORDER BY filing_date DESC LIMIT 7").fetchall()
-          lines = ["## DBの到達点", "", f"- 最新の提出日: **{latest}** / 総行数: {rows:,}", "",
+          # 同じ書類（受付番号）が複数の URL で入っていないか（0 のはず。insider_store.py の一意のキー）
+          (dup,) = c.execute(
+              "SELECT COUNT(*) FROM (SELECT accession FROM insider_trades WHERE accession IS NOT NULL "
+              "GROUP BY accession HAVING COUNT(DISTINCT filing_url) > 1)").fetchone()
+          lines = ["## DBの到達点", "", f"- 最新の提出日: **{latest}** / 総行数: {rows:,}",
+                   f"- 複数のURLで入っている書類: {dup:,} 件" + (" ⚠️" if dup else ""), "",
                    "| 提出日 | 書類数 | 明細行 |", "|---|--:|--:|"]
           lines += [f"| {d} | {u:,} | {n:,} |" for d, u, n in recent]
           text = "\n".join(lines)
