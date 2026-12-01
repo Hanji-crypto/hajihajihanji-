@@ -76,7 +76,9 @@ def test_resolved_links_come_from_filing_links_json(tmp_path, monkeypatch):
     assert picks[0].owner_ciks == [1579179]
 
 
-def test_resolve_links_on_the_spot_and_fallback():
+def test_resolve_links_on_the_spot_and_fallback(tmp_path, monkeypatch):
+    # 本物の filing_links.json に左右されないよう、空の保存先にする（毎日の取り込みが解決済みを足していくため）
+    monkeypatch.setattr(dg.filing_links, "LINKS_PATH", str(tmp_path / "filing_links.json"))
     picks = _top([_row(1, "ALDX", 243_060, url=OWNER, cik="0001341235"),
                   _row(2, "AAA", 100_000, cik="0000320193")])
     calls = []
