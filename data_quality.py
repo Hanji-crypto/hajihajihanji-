@@ -43,6 +43,7 @@ ADS_RATIOS: dict[str, tuple[str, str, int]] = {
 REASON_LABELS = {
     "invalid_ticker": "ティッカー無効（NONE・N/A など）",
     "duplicate_filing": "同じ書類の重複",
+    "superseded": "訂正（4/A）・再提出で置き換えられた書類の行",
     "missing_value": "価格・株数・金額の欠損",
     "price_too_high": f"1株 ${MAX_SHARE_PRICE:,.0f} 超（価格欄の誤記）",
     "value_too_large": f"1行 ${MAX_ROW_VALUE / 1e9:,.0f}B 超（単位の誤り）",
@@ -145,6 +146,12 @@ def clean_trades(df: pd.DataFrame) -> tuple[pd.DataFrame, QualityReport]:
         dup = out["filing_url"].astype(str).values != acc.map(keep_url).values
         report.excluded["duplicate_filing"] = int(dup.sum())
         out = out[~dup]
+
+    # 2b. 訂正（Form 4/A）・再提出で置き換えられた側の行（DB には両方残し、印だけ付けている。insider_store.py）
+    if "is_superseded" in out.columns:
+        sup = pd.to_numeric(out["is_superseded"], errors="coerce").fillna(0).astype(int) == 1
+        report.excluded["superseded"] = int(sup.sum())
+        out = out[~sup]
 
     for col in ("avg_price", "total_shares", "total_value"):
         out[col] = pd.to_numeric(out[col], errors="coerce")
@@ -270,6 +277,11 @@ def load_trades(db_path: str, columns: str = "*") -> tuple[pd.DataFrame, Quality
 
     conn = sqlite3.connect(db_path)
     try:
+        if columns.strip() != "*":
+            # 訂正・再提出で置き換えられた行を除くための列（ある DB だけ）。列を指定して読むページでも必ず読む
+            have = {r[1] for r in conn.execute("PRAGMA table_info(insider_trades)")}
+            if "is_superseded" in have and "is_superseded" not in columns:
+                columns = f"{columns}, is_superseded"
         df = pd.read_sql_query(f"SELECT {columns} FROM insider_trades", conn)
     finally:
         conn.close()

@@ -31,6 +31,15 @@ def _top(rows, target=D):
 
 
 # ---------------------------------------------------------------- 選び方
+def test_superseded_rows_are_not_counted():
+    # 原本（株数の誤りで $1.5M）は 4/A に置き換えられている。Top5 は 4/A の $150K だけで数える
+    orig = {**_row(1, "PLSE", 1_500_000), "is_superseded": 1}
+    amend = {**_row(2, "PLSE", 150_000), "is_superseded": 0}
+    other = {**_row(3, "AAA", 200_000), "is_superseded": 0}
+    picks = _top([orig, amend, other])
+    assert [(p.ticker, p.total_value) for p in picks] == [("AAA", 200_000), ("PLSE", 150_000)]
+
+
 def test_ranks_by_company_total_and_limits_to_five():
     rows = [_row(i, tk, v) for i, (tk, v) in enumerate(
         [("AAA", 100_000), ("BBB", 900_000), ("CCC", 300_000), ("DDD", 500_000),

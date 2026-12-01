@@ -132,13 +132,17 @@ class _Obj:
 
 
 class _Filing:
-    def __init__(self, url, accession, obj):
-        self.url, self.accession_no, self._obj = url, accession, obj
+    def __init__(self, url, accession, obj, form="4"):
+        self.url, self.accession_no, self._obj, self.form = url, accession, obj, form
         self.xml = "<xml/>"
         self.filing_date = "2026-11-23"
 
     def obj(self):
         return self._obj
+
+
+PLSE_ORIG, PLSE_AMEND = "0001437749-26-016190", "0001437749-26-016208"
+PLSE_URL = f"https://www.sec.gov/Archives/edgar/data/1191249/{PLSE_ORIG}-index.html"
 
 
 def _fake_filings():
@@ -150,6 +154,11 @@ def _fake_filings():
         _Filing(U3, "0001221820-26-000005", liddell),
         _Filing(U_OWNER, ACC, meyer),
         _Filing(U_ISSUER, ACC, meyer),   # 共同提出: 同じ書類が別URLでもう一度一覧に載る
+        # 原本と、同じ日に出た訂正（4/A。株数を直した）。両方残し、原本に「置き換えられた」の印
+        _Filing(PLSE_URL, PLSE_ORIG, _Obj("PLSE", "Paul A Laviolette", [
+            {"Date": "2026-11-20", "Shares": 15000, "Price": 19.69, "Security": "Common"}])),
+        _Filing(PLSE_URL.replace(PLSE_ORIG, PLSE_AMEND), PLSE_AMEND, _Obj("PLSE", "Paul A Laviolette", [
+            {"Date": "2026-11-20", "Shares": 16000, "Price": 19.69, "Security": "Common"}]), form="4/A"),
     ]
 
 
@@ -175,6 +184,14 @@ def test_ingest_same_day_twice_keeps_row_count(tmp_path, monkeypatch):
     conn = sqlite3.connect(tmp_path / "insider.db")
     first = conn.execute("SELECT * FROM insider_trades ORDER BY id").fetchall()
     assert _count(conn, "ticker = 'ANT'") == 3 and _count(conn, "ticker = 'HOOD'") == 1
+    assert conn.execute(
+        "SELECT accession, form_type, amends_accession, amendment_kind, superseded_by, is_superseded "
+        "FROM insider_trades WHERE ticker = 'PLSE' ORDER BY accession").fetchall() == [
+        (PLSE_ORIG, "4", None, None, PLSE_AMEND, 1),
+        (PLSE_AMEND, "4/A", PLSE_ORIG, "4/A", None, 0),
+    ]
+    # 移行前からあった行も、書式（4 / 4/A）が EDGAR の一覧から埋まる
+    assert _count(conn, "form_type IS NULL") == 0
     conn.close()
 
     _run_ingest(tmp_path, monkeypatch)
@@ -187,7 +204,7 @@ def test_ingest_into_empty_db_twice(tmp_path, monkeypatch):
     _run_ingest(tmp_path, monkeypatch)
     conn = sqlite3.connect(tmp_path / "insider.db")
     n = _count(conn)
-    assert n == 4  # ANT 3行（同値の2行を含む）+ HOOD 1行（別URLの写しは入らない）
+    assert n == 6  # ANT 3行（同値の2行を含む）+ HOOD 1行（別URLの写しは入らない）+ PLSE 原本と 4/A
     conn.close()
     _run_ingest(tmp_path, monkeypatch)
     assert _count(sqlite3.connect(tmp_path / "insider.db")) == n
@@ -236,3 +253,96 @@ def test_real_db_migration_on_a_copy(tmp_path):
     assert _count(conn, "ticker = 'PLTR' AND insider LIKE '%Thiel%'") == thiel_before
     assert conn.execute("SELECT COUNT(*) FROM insider_trades_backup_20261007").fetchone()[0] == backup_before
     assert store.migrate(conn, vacuum=False)["deleted_rows"] == 0
+
+
+# ---------------------------------------------------------------- 訂正（4/A）と再提出の印
+def _filing(conn, acc, rows, *, form="4", filed="2026-05-11", insider="Paul A Laviolette", cik="0001625101"):
+    """rows: [(取引日, 単価, 株数), ...]"""
+    store.insert_filing(
+        conn, filing_date=filed, insider=insider, position="CEO", ticker="PLSE", company="Pulse", cik=cik,
+        filing_url=f"https://www.sec.gov/Archives/edgar/data/1191249/{acc}-index.html", accession=acc,
+        rows=[{"buy_date": d, "price": p, "shares": s, "value": p * s} for d, p, s in rows], form_type=form)
+
+
+def _marks(conn):
+    return {(a, n): (am, k, by, sup) for a, n, am, k, by, sup in conn.execute(
+        "SELECT accession, line_no, amends_accession, amendment_kind, superseded_by, is_superseded "
+        "FROM insider_trades ORDER BY id")}
+
+
+def _fresh(tmp_path):
+    conn = sqlite3.connect(tmp_path / "t.db")
+    store.migrate(conn)
+    return conn
+
+
+A1, A2, A3, A4 = "0000000001-26-000001", "0000000001-26-000002", "0000000001-26-000003", "0000000001-26-000004"
+
+
+def test_amendment_supersedes_original_and_both_rows_stay(tmp_path):
+    conn = _fresh(tmp_path)
+    _filing(conn, A1, [("2026-05-11", 19.69, 150000)])                       # 原本（株数の誤り）
+    _filing(conn, A2, [("2026-05-11", 19.69, 15000)], form="4/A", filed="2026-05-12")
+    r = store.link_amendments(conn)
+    assert r["amendments"] == 1 and r["superseded_rows"] == 1
+    assert r["superseded_value"] == pytest.approx(19.69 * 150000)
+    assert _marks(conn) == {(A1, 0): (None, None, A2, 1), (A2, 0): (A1, "4/A", None, 0)}
+    assert _count(conn) == 2   # 両方残る
+    assert store.link_amendments(conn)["changed_rows"] == 0   # 冪等
+
+
+def test_partial_amendment_only_replaces_the_dates_it_restates(tmp_path):
+    conn = _fresh(tmp_path)
+    _filing(conn, A1, [("2026-05-08", 10.0, 1000), ("2026-05-11", 10.0, 2000)])
+    _filing(conn, A2, [("2026-05-11", 10.5, 2000)], form="4/A", filed="2026-05-13")
+    store.link_amendments(conn)
+    m = _marks(conn)
+    assert m[(A1, 0)][3] == 0 and m[(A1, 1)] == (None, None, A2, 1)   # 5/08 の行は直されていないので数える
+
+
+def test_refiled_identical_filing_supersedes_the_earlier_one(tmp_path):
+    conn = _fresh(tmp_path)
+    _filing(conn, A1, [("2026-09-08", 12.4719, 100000)], filed="2026-09-11")
+    _filing(conn, A2, [("2026-09-08", 12.4719, 100000)], filed="2026-09-11")   # 同じ日に同じ中身でもう1通
+    store.link_amendments(conn)
+    assert _marks(conn) == {(A1, 0): (None, None, A2, 1), (A2, 0): (A1, "refiled", None, 0)}
+
+
+def test_second_amendment_points_to_the_original_and_replaces_the_first(tmp_path):
+    conn = _fresh(tmp_path)
+    _filing(conn, A1, [("2026-04-14", 1.0047, 108388)], filed="2026-04-16")
+    _filing(conn, A2, [("2026-04-14", 1.0047, 108388), ("2026-04-14", 1.0338, 2000)], form="4/A", filed="2026-08-31")
+    _filing(conn, A3, [("2026-04-14", 1.0047, 108388), ("2026-04-14", 1.0338, 2000)], form="4/A", filed="2026-08-31")
+    store.link_amendments(conn)
+    m = _marks(conn)
+    assert m[(A2, 0)] == (A1, "4/A", A3, 1) and m[(A2, 1)] == (A1, "4/A", A3, 1)
+    assert m[(A3, 0)] == (A1, "4/A", None, 0)
+    assert m[(A1, 0)] == (None, None, A3, 1)
+    counted = conn.execute("SELECT accession FROM insider_trades WHERE is_superseded = 0").fetchall()
+    assert {a for (a,) in counted} == {A3}
+
+
+def test_no_link_between_different_insiders_or_later_originals(tmp_path):
+    conn = _fresh(tmp_path)
+    _filing(conn, A1, [("2026-05-11", 10.0, 1000)])
+    _filing(conn, A2, [("2026-05-11", 10.0, 1000)], insider="Someone Else")       # 別の内部者: 再提出ではない
+    _filing(conn, A3, [("2026-06-01", 10.0, 1000)], form="4/A", filed="2026-06-02")  # 取引日が重ならない 4/A
+    _filing(conn, A4, [("2026-05-11", 11.0, 1000)], filed="2026-05-12")            # 中身が違う別の書類
+    r = store.link_amendments(conn)
+    assert r["superseded_rows"] == 0 and r["amendments"] == 0 and r["refiled"] == 0
+
+
+def test_clean_trades_and_load_trades_do_not_count_superseded_rows(tmp_path):
+    path = tmp_path / "t.db"
+    conn = sqlite3.connect(path)
+    store.migrate(conn)
+    _filing(conn, A1, [("2026-05-11", 19.69, 150000)])
+    _filing(conn, A2, [("2026-05-11", 19.69, 15000)], form="4/A", filed="2026-05-12")
+    store.link_amendments(conn)
+    conn.close()
+    # 列を指定して読むページ（Workstation・Daily Compare）でも、置き換えられた行は数えない
+    df, rep = dq.load_trades(str(path), "id, filing_date, ticker, avg_price, total_shares, total_value, filing_url")
+    assert df["total_value"].sum() == pytest.approx(19.69 * 15000)
+    assert rep.excluded["superseded"] == 1
+    df, _ = dq.load_trades(str(path))
+    assert len(df) == 1 and df["accession"].tolist() == [A2]
