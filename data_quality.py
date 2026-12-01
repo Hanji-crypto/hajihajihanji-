@@ -130,17 +130,19 @@ def clean_trades(df: pd.DataFrame) -> tuple[pd.DataFrame, QualityReport]:
     report.excluded["invalid_ticker"] = int(bad.sum())
     out = out[~bad]
 
-    # 2. 同じ書類の重複（受付番号ごとに最初に入ったURLの行だけ残す）
+    # 2. 同じ書類の重複: 受付番号ごとに1つのURLの写しだけ残す。行数の最も多い写し（同数なら先に入った方）。
+    #    古い取り込みには書類内の同値の行を落とした写しがあり、多い方が原本に一致する（insider_store.py と同じ規則）。
+    #    取り込み側の移行（insider_store.migrate）後の DB では、ここで落ちる行は無い。
     if "filing_url" in out.columns:
         acc = out["filing_url"].map(accession_from_url).fillna(out["filing_url"].astype(str))
         order = out["id"] if "id" in out.columns else pd.Series(np.arange(len(out)), index=out.index)
-        first_url = (
-            pd.DataFrame({"acc": acc, "url": out["filing_url"], "order": order})
-            .sort_values("order")
-            .groupby("acc")["url"]
-            .first()
+        copies = (
+            pd.DataFrame({"acc": acc, "url": out["filing_url"].astype(str), "order": order})
+            .groupby(["acc", "url"])["order"].agg(["size", "min"]).reset_index()
+            .sort_values(["acc", "size", "min"], ascending=[True, False, True], kind="mergesort")
         )
-        dup = out["filing_url"].values != acc.map(first_url).values
+        keep_url = copies.groupby("acc")["url"].first()
+        dup = out["filing_url"].astype(str).values != acc.map(keep_url).values
         report.excluded["duplicate_filing"] = int(dup.sum())
         out = out[~dup]
 

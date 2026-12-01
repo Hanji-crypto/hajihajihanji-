@@ -8,6 +8,7 @@ import argparse
 import os
 
 from data_quality import accession_from_url, normalize_ticker, purchase_rows
+import insider_store
 
 # --daily: 日次更新用（直近数日のみ）/ 引数なし: 従来どおり過去6ヶ月をバックフィル
 parser = argparse.ArgumentParser()
@@ -40,14 +41,18 @@ MIN_FILING_VALUE_LIMIT = 100000.0
 conn = sqlite3.connect(DB_PATH)
 cur = conn.cursor()
 
+# 一意のキー（受付番号 + 書類内の行番号）への移行。済んでいれば何もしない（insider_store.py の説明）
+migration = insider_store.migrate(conn)
+if migration["deleted_rows"] or migration["filled_rows"]:
+    print(f"🧹 一意のキーへ移行: 同じ書類の別URLの写し {migration['deleted_rows']:,} 行"
+          f"（${migration['deleted_value']:,.0f}）を削除 / キーを付けた行 {migration['filled_rows']:,}")
+
 print("🗄️ 既存のデータをメモリにキャッシュ中...")
 cur.execute("SELECT DISTINCT filing_url FROM insider_trades WHERE filing_url IS NOT NULL")
 existing_urls = set(row[0] for row in cur.fetchall())
 # 共同提出の書類は EDGAR で提出者 CIK ごとに別URLで一覧に載るため、URLではなく受付番号で重複を判定する
-existing_accessions = {a for a in map(accession_from_url, existing_urls) if a}
-# 重複防止＆高速化用のインデックス（既存データは変更しない）
-cur.execute("CREATE INDEX IF NOT EXISTS idx_insider_trades_filing_url ON insider_trades(filing_url)")
-conn.commit()
+# （DB 側も UNIQUE(accession, line_no) なので、ここをすり抜けても同じ書類の行は増えない）
+existing_accessions = insider_store.existing_accessions(conn)
 print(f"   -> 取得済みURL数: {len(existing_urls)} 件 / 書類数(受付番号): {len(existing_accessions)} 件")
 
 today = datetime.now()
@@ -98,7 +103,7 @@ for start_dt, end_dt in windows:
         if total_filings == 0:
             continue
             
-        bulk_data = []
+        pending_commit = 0
         saved_segment = 0
         skipped_by_limit = 0  # フィルターでスキップした件数
         
@@ -177,40 +182,26 @@ for start_dt, end_dt in windows:
                 if not filing_url:
                     filing_url = f"https://www.sec.gov/edgar/browse/?CIK={cik}"
 
-                for r in rows:
-                    bulk_data.append((
-                        str(f.filing_date), insider, position, ticker, company, cik,
-                        r["price"], r["buy_date"], r["shares"], r["value"], filing_url
-                    ))
-                    saved_segment += 1
-                    saved_total += 1
+                # 書類ごとに入れる（UNIQUE(accession, line_no) + INSERT OR IGNORE。同じ書類を2回流しても増えない）
+                inserted = insider_store.insert_filing(
+                    conn, filing_date=f.filing_date, insider=insider, position=position, ticker=ticker,
+                    company=company, cik=cik, filing_url=filing_url, accession=accession, rows=rows)
+                saved_segment += inserted
+                saved_total += inserted
+                pending_commit += inserted
 
                 existing_urls.add(filing_url)
-                if accession:
-                    existing_accessions.add(accession)
+                existing_accessions.add(accession or insider_store.accession_key(filing_url))
 
-                if len(bulk_data) >= 100:
-                    cur.executemany("""
-                        INSERT INTO insider_trades (
-                            filing_date, insider, position, ticker, company, cik, 
-                            avg_price, buy_date, total_shares, total_value, filing_url
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """, bulk_data)
+                if pending_commit >= 100:
                     conn.commit()
-                    bulk_data = []
-                
+                    pending_commit = 0
+
             except Exception:
                 continue
         
-        if bulk_data:
-            cur.executemany("""
-                INSERT INTO insider_trades (
-                    filing_date, insider, position, ticker, company, cik, 
-                    avg_price, buy_date, total_shares, total_value, filing_url
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """, bulk_data)
-            conn.commit()
-            
+        conn.commit()
+
         print(f"  🎉 期間完了: データベースに {saved_segment} 件をコミット！ (小口スキップ: {skipped_by_limit} 件)")
         window_stats.append((start_dt, end_dt, total_filings, saved_segment, skipped_by_limit,
                              "時間切れで途中終了" if stopped_by_budget else "完了"))
