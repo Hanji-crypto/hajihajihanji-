@@ -16,6 +16,12 @@ DB は書き換えず、読み込むたびにここで除外・補正してか�
                       取り込み側を直す前に入った行だけが対象。
 5. price_too_high   : 1株 $10,000 超（BRK.A などの高額株を除く）。総額を価格欄に入れた誤記。
 6. value_too_large  : 1行の金額が $10億 超。単位・株数の誤り（インサイダーの市場買いとして非現実的）。
+
+■ 数えない買い（buy_risk.py の目安 a・b。行は DB に残し、集計・順位に入れない）
+- not_conviction : 買い手が発行体と取引中の会社（自身が 10-K などを出す事業会社。取締役とみなされて届け出た VisionWave
+                   が SVRE を買った例。脚注に株交換・合併の契約）。インサイダーの確信の買いではない。
+                   buy_risk.json の判定（受付番号ごと）で除く。専門ファンドの取締役派遣の買いは除かない。
+- amount_error   : 金額が浮動株時価の 20 倍を超える（単位の誤り）。buy_risk.json の判定で除く。
 """
 from __future__ import annotations
 
@@ -49,6 +55,8 @@ REASON_LABELS = {
     "price_too_high": f"1株 ${MAX_SHARE_PRICE:,.0f} 超（価格欄の誤記）",
     "value_too_large": f"1行 ${MAX_ROW_VALUE / 1e9:,.0f}B 超（単位の誤り）",
     "ads_ratio": "ADS 比率で株数を補正",
+    "not_conviction": "買い手が発行体と取引中の会社（取締役とみなされた会社など。確信の買いとして数えない）",
+    "amount_error": "金額が浮動株時価の20倍を超える（単位の誤り。数えない）",
 }
 
 _ACCESSION_DASHED = re.compile(r"(\d{10}-\d{2}-\d{6})")
@@ -116,7 +124,18 @@ class QualityReport:
         return lines
 
 
-def clean_trades(df: pd.DataFrame) -> tuple[pd.DataFrame, QualityReport]:
+def not_counted_reason(insider, position, accession, flags: dict | None = None) -> str | None:
+    """数えない買いの理由（not_conviction / amount_error）。flags は buy_risk.json の受付番号 → 目安のコード。"""
+    f = (flags or {}).get(str(accession)) or []
+    if "a_deal_party" in f:
+        return "not_conviction"
+    if "b_amount" in f:
+        return "amount_error"
+    return None
+
+
+def clean_trades(df: pd.DataFrame, apply_buy_risk: bool = True, buy_risk_flags: dict | None = None
+                 ) -> tuple[pd.DataFrame, QualityReport]:
     """insider_trades の生データ（DB の列名のまま）を基準で除外・補正する。
 
     必要な列: ticker, avg_price, total_shares, total_value。filing_url, id, buy_date, filing_date があれば重複判定・補正に使う。
@@ -159,6 +178,23 @@ def clean_trades(df: pd.DataFrame) -> tuple[pd.DataFrame, QualityReport]:
         dup_rep = pd.to_numeric(out["is_duplicate_report"], errors="coerce").fillna(0).astype(int) == 1
         report.excluded["same_trade"] = int(dup_rep.sum())
         out = out[~dup_rep]
+
+    # 2d. 数えない買い（買い手が発行体と取引中の会社・金額の誤り。buy_risk.py）
+    if apply_buy_risk and "insider" in out.columns:
+        if buy_risk_flags is None:
+            from buy_risk import invalid_accessions, load_verdicts
+
+            buy_risk_flags = invalid_accessions(load_verdicts())
+        acc = out["accession"] if "accession" in out.columns else pd.Series(None, index=out.index)
+        if "filing_url" in out.columns:
+            acc = acc.fillna(out["filing_url"].map(accession_from_url))
+        pos = out["position"] if "position" in out.columns else pd.Series("", index=out.index)
+        why = pd.Series([not_counted_reason(i, p, a, buy_risk_flags) for i, p, a in zip(out["insider"], pos, acc)],
+                        index=out.index)
+        for k in ("not_conviction", "amount_error"):
+            if (why == k).any():
+                report.excluded[k] = int((why == k).sum())
+        out = out[why.isna()]
 
     for col in ("avg_price", "total_shares", "total_value"):
         out[col] = pd.to_numeric(out[col], errors="coerce")
