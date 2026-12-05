@@ -498,15 +498,19 @@ def evaluate(ticker: str, asof: str, facts: IssuerFacts | None, trades: pd.DataF
             fl = trade_flags(r0.get("insider", ""), r0.get("position", ""), float(g["total_value"].sum()), pf_val,
                              bool((owner_operating or {}).get(str(acc))), str(r0.get("ownership_note", "") or ""))
             if "a_deal_party" in fl or "b_amount" in fl:
-                invalid.append({"accession": str(acc), "flags": fl, "insider": str(r0.get("insider", ""))})
+                invalid.append({"accession": str(acc), "flags": fl, "insider": str(r0.get("insider", "")),
+                                "url": str(r0.get("filing_url", "") or ""), "date": str(r0.get("filing_date", "") or "")})
             else:
                 counted += 1
                 entity_only += "a_entity" in fl
         if invalid:
             codes = sorted({c for x in invalid for c in x["flags"] if c in ("a_deal_party", "b_amount")})
             for c in codes:
-                who = "・".join(sorted({x["insider"] for x in invalid if c in x["flags"]}))[:120]
-                R.insert(0, Reason(c, LABELS[c], f"{who}（{sum(c in x['flags'] for x in invalid)} 件の書類。数えない）"))
+                hit = sorted((x for x in invalid if c in x["flags"]), key=lambda x: x.get("date", ""))
+                who = "・".join(sorted({x["insider"] for x in hit}))[:120]
+                last = hit[-1]   # 元の書類へのリンクは最新の Form 4
+                R.insert(0, Reason(c, LABELS[c], f"{who}（{len(hit)} 件の書類。数えない）",
+                                   last.get("url", ""), last.get("date", "")))
         if counted and entity_only == counted:
             R.append(Reason("a_entity", LABELS["a_entity"], "数えた買いはすべて法人・ファンド"))
     v.reasons, v.invalid_trades, v.counted_trades = R, invalid, counted

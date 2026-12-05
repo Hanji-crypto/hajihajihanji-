@@ -32,6 +32,8 @@ def test_svre_buys_by_visionwave_are_no_buy(facts, svre_trades):
         assert v.level == br.NO_BUY, (day, v.codes)
         assert "a_deal_party" in v.codes
         assert v.counted_trades == 0 and len(v.invalid_trades) == today["accession"].nunique()
+        deal = next(r for r in v.reasons if r.code == "a_deal_party")
+        assert deal.url.startswith("https://www.sec.gov/Archives/")   # 理由には元の Form 4 へのリンク
 
 
 def test_svre_issuer_rules_on_2026_07_06(facts):
