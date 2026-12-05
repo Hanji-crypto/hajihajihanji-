@@ -176,3 +176,34 @@ def test_screen_verdict_box_escapes_and_links():
     assert risk_views.badge("VWAV", store) == "⛔ 買わない・欠損あり"
     assert risk_views.badge("NONE", store) == risk_views.NOT_JUDGED
     assert risk_views.NOT_JUDGED in risk_views.verdict_html("NONE", store)
+
+
+def _ipo_facts():
+    """2026-11 に上場した会社。上場の目論見書（S-1/A・424B4）に「株式の購入契約」「転換手形」が出てくる（ANT と同じ形）。"""
+    rows = [{"date": "2026-10-01", "form": "DRS", "items": "", "acc": "0000000003-26-000001", "doc": "drs.htm"},
+            {"date": "2026-11-17", "form": "S-1/A", "items": "", "acc": "0000000003-26-000002", "doc": "s1a.htm"},
+            {"date": "2026-11-19", "form": "424B4", "items": "", "acc": "0000000003-26-000003", "doc": "424b4.htm"}]
+    hit = [{"date": "2026-11-17", "form": "S-1/A", "acc": "0000000003-26-000002", "file": "s1a.htm"}]
+    return br.IssuerFacts(cik="0000000003", name="New Listing Co", filings=rows, ipo_date=br.ipo_date(rows),
+                          fts={"c_equity_line": hit, "c_toxic_convert": hit, "c_reset_warrant": [], "c_atm": [],
+                               "e_loi": [], "d_reverse_split": [], "d_going_concern": []})
+
+
+def test_ipo_date_needs_no_earlier_periodic_report():
+    f = _ipo_facts()
+    assert f.ipo_date == "2026-11-19"
+    assert br.ipo_date(f.filings + [{"date": "2025-03-01", "form": "10-K", "items": "", "acc": "x", "doc": ""}]) == ""
+    assert br.ipo_date(f.filings, complete=False) == ""
+
+
+def test_large_ipo_prospectus_history_is_not_no_buy():
+    """ANT（株価 87 ドル）: 上場の目論見書にしか無い経緯では「買わない」にしない（424B4・S-1 の「注意」は残る）。"""
+    v = br.evaluate("ANT", "2026-11-23", _ipo_facts(), None, 87.64, "終値")
+    assert v.level == br.CAUTION, v.codes
+    assert not {"c_equity_line", "c_toxic_convert"} & set(v.codes)
+
+
+def test_small_ipo_with_equity_line_in_prospectus_is_still_no_buy():
+    """小型の上場（ATTO・ADRX など 8〜26 ドル）は、上場と同時に株を売る枠を作っている。消さない。"""
+    v = br.evaluate("ATTO", "2026-11-23", _ipo_facts(), None, 20.17, "終値")
+    assert v.level == br.NO_BUY and "c_equity_line" in v.codes

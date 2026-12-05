@@ -29,6 +29,8 @@
 | e_loi          | 直近 180 日の 8-K・6-K に拘束力の無い基本合意・条件の合意（non-binding・LOI・MOU・term sheet）が 3 件以上 | 注意 |
 | e_pivot        | 直近 24 か月に社名を変えた（Submissions API の formerNames）                        | 注意 |
 「重なると 買わない」（STACK）は STACK_MIN（3）個以上で 買わない、それ未満は 注意。
+上場から間もない会社（最初の 424B4 の前に決算書類が無い）で、株価が 50 ドル以上なら、上場の目論見書にしか出てこない
+c_equity_line・c_toxic_convert・c_reset_warrant は数えない（上場前の出資・転換手形の経緯。ANT の誤り。IPO_DOC_MIN_PRICE）。
 
 ■ 重さの決め方（後追い検証。whale-eye-market-data の watch/no_buy_backtest.py）
 2026-03-20〜09-30 の提出日ごとの買いの上位 10 社（毎朝の Top5 と同じ選び方を広げた）1,200 件を、その日に EDGAR で
@@ -221,6 +223,7 @@ class IssuerFacts:
     former_names: list = field(default_factory=list)  # [{name, to}]
     fts: dict = field(default_factory=dict)          # key → [{date, form, acc}]
     gaps: list = field(default_factory=list)
+    ipo_date: str = ""                               # 新規上場の日（最初の 424B4。それより前に決算書類が無い時だけ）
 
 
 def _rows_from_recent(r: dict) -> list[dict]:
@@ -250,6 +253,7 @@ def fetch_issuer(sec: Sec, cik, since: str = "2024-06-01") -> IssuerFacts:
             else:
                 f.gaps.append("書類の一覧（古い分）")
         f.filings = rows
+        f.ipo_date = ipo_date(rows, complete=not sub.get("filings", {}).get("files"))
         forms = {r["form"] for r in rows}
         f.foreign = bool(forms & {"20-F", "6-K", "40-F"}) and not bool(forms & {"10-K", "10-Q"})
         f.former_names = [{"name": x.get("name", ""), "to": str(x.get("to", ""))[:10]} for x in sub.get("formerNames", [])]
@@ -271,6 +275,35 @@ def fetch_issuer(sec: Sec, cik, since: str = "2024-06-01") -> IssuerFacts:
         else:
             f.fts[key] = hits
     return f
+
+
+IPO_DOC_FORMS = SHELF_FORMS | OFFERING_FORMS | {"DRS", "DRS/A", "F-1/A", "S-1MEF", "F-1MEF"}
+
+
+def ipo_date(rows: list[dict], complete: bool = True) -> str:
+    """新規上場の日（最初の 424B4）。書類の一覧が全部あり、その前に決算書類（10-K・10-Q・20-F）が無い時だけ。
+    上場の目論見書（S-1・424B4）は上場前の資金調達の経緯（転換手形・株式の購入契約など）を書くので、
+    株価が IPO_DOC_MIN_PRICE 以上なら、上場の日までの目論見書・登録届出にしか無い IPO_HISTORY_CODES を数えない。"""
+    if not complete:
+        return ""
+    b4 = sorted(r["date"] for r in rows if r["form"] == "424B4")
+    if not b4:
+        return ""
+    if any(r["form"] in PERIODIC_FORMS and r["date"] < b4[0] for r in rows):
+        return ""
+    return b4[0]
+
+
+IPO_HISTORY_CODES = {"c_equity_line", "c_toxic_convert", "c_reset_warrant"}
+IPO_DOC_MIN_PRICE = 50.0
+# 上場の目論見書にしか出てこない「株式の購入契約」「転換手形」は、小型の上場では本当に上場と同時に株を売る枠を作っている
+# （後追い: ATTO・ADRX・APMD・JMKE・CNXU・GLOO など 8 銘柄、株価 8〜26 ドル、60 日後の中央値 −20%）。一方、大きな会社の上場では
+# 上場前の戦略的な出資や転換手形の経緯にすぎない（ANT 2026-11: 株価 87 ドルで「買わない」になった誤り）。株価 50 ドル以上なら数えない。
+
+
+def _is_ipo_doc(f: IssuerFacts, r: dict) -> bool:
+    ipo = getattr(f, "ipo_date", "")
+    return bool(ipo) and r.get("date", "") <= ipo and r.get("form", "") in IPO_DOC_FORMS
 
 
 def fts_hits(sec: Sec, cik: str, q: str, forms: str, since: str) -> list[dict] | None:
@@ -384,6 +417,8 @@ def issuer_reasons(f: IssuerFacts, asof: str, price: float | None = None, price_
             continue
         since = _days_before(asof, days)
         hits = [h for h in fts[code] if since <= h["date"] <= asof]
+        if code in IPO_HISTORY_CODES and price is not None and price >= IPO_DOC_MIN_PRICE:
+            hits = [h for h in hits if not _is_ipo_doc(f, h)]   # 大きな会社の上場の目論見書は上場前の経緯（ANT）
         if len(hits) >= min_n:
             h = hits[-1]
             R.append(Reason(code, LABELS[code], f"直近180日の書類 {len(hits)} 件（最新 {h['form']} {h['date']}）",
