@@ -67,6 +67,7 @@ import pandas as pd
 USER_AGENT = "WhaleEye-BuyRisk/1.0 (research tool)"
 MIN_INTERVAL_SEC = 0.15
 TIMEOUT_SEC = 20
+FTS_TRIES = 5
 
 NO_BUY = "買わない"
 CAUTION = "注意"
@@ -176,7 +177,8 @@ class Sec:
                 return json.loads(p.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 pass
-        for attempt in range(3):
+        tries = FTS_TRIES if "efts.sec.gov" in url else 3   # 全文検索はときどき 500 を続けて返すので粘る
+        for attempt in range(tries):
             with self._lock:
                 wait = MIN_INTERVAL_SEC - (time.monotonic() - self._last)
                 if wait > 0:
@@ -604,6 +606,7 @@ def _get_text(sec: Sec, url: str) -> str | None:
 REFRESH_DAYS = 30        # 直近これだけの日数に買いのあった銘柄を判定する
 REFRESH_MAX = 400        # 1 回で判定する銘柄の上限（金額の大きい順。新しい提出日の銘柄は必ず入れる）
 MUST_DAYS = 3
+FETCH_WORKERS = 4        # 発行体の書類を並列で取る数
 
 
 def recent_buys(db_path: str, asof: str | None = None, days: int = REFRESH_DAYS) -> pd.DataFrame:
@@ -647,6 +650,12 @@ def refresh(db_path: str, out_path: str | os.PathLike | None = None, asof: str |
     if tickers:
         order = [t for t in tickers if t in by.index]
     done = 0
+    # 発行体の書類は並列で取る（全文検索は 1 件 10 秒かかることがあり、順番に取ると 30 分で 40 銘柄しか進まない）。
+    # 間隔は Sec のロックで毎秒 10 件未満に保つ。
+    from concurrent.futures import ThreadPoolExecutor
+
+    pool = ThreadPoolExecutor(max_workers=FETCH_WORKERS)
+    futs = {t: pool.submit(fetch_issuer, sec, by.loc[t, "cik"]) for t in order}
     for t in order:
         if deadline and time.time() > deadline:
             log(f"時間切れ: {done}/{len(order)} 銘柄で止めた（残りは前回の判定のまま）")
@@ -665,7 +674,7 @@ def refresh(db_path: str, out_path: str | os.PathLike | None = None, asof: str |
         g = g.assign(ownership_note=g["accession"].map(notes).fillna(g.get("ownership_note", pd.Series("", index=g.index)).fillna("")))
         prices = pd.to_numeric(g.sort_values("filing_date")["avg_price"], errors="coerce").dropna()
         price = float(prices.iloc[-1]) if len(prices) else None
-        facts = fetch_issuer(sec, by.loc[t, "cik"])
+        facts = futs[t].result()
         v = evaluate(t, asof, facts, g, price, f"直近の Form 4 の取引価格 {asof} まで", op)
         d = v.to_dict()
         d["company"] = facts.name or str(g["company"].iloc[0])
@@ -675,6 +684,7 @@ def refresh(db_path: str, out_path: str | os.PathLike | None = None, asof: str |
             flags = next((x["flags"] for x in v.invalid_trades if x["accession"] == str(acc)), [])
             store["trades"][str(acc)] = sorted(set(flags) | {"_checked"})
         done += 1
+    pool.shutdown(wait=False, cancel_futures=True)
     store["generated_utc"] = pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%MZ")
     store["asof"] = asof
     store["rules"] = {"hard": sorted(HARD), "stack": sorted(STACK), "stack_min": STACK_MIN, "soft": sorted(SOFT),
