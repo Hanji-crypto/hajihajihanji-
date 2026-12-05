@@ -13,3 +13,11 @@ def empty_secrets(monkeypatch):
     s = Secrets()
     s._secrets = {}
     monkeypatch.setattr(st, "secrets", s)
+
+
+@pytest.fixture(autouse=True)
+def isolated_buy_risk(monkeypatch, tmp_path):
+    """判定（buy_risk.json）は、テストごとの空の置き場を使う。リポジトリの buy_risk.json を読まず・書かない。"""
+    import buy_risk
+
+    monkeypatch.setattr(buy_risk, "DEFAULT_PATH", tmp_path / "buy_risk.json")

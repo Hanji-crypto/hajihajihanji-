@@ -298,7 +298,7 @@ def test_main_skips_empty_day(tmp_path, monkeypatch):
     out = tmp_path / "gh_out"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
-    assert dg.main(["--db", str(db), "--date", "2026-11-21", "--out", str(tmp_path / "o"), "--no-8k", "--no-resolve-links"]) == 0
+    assert dg.main(["--db", str(db), "--date", "2026-11-21", "--out", str(tmp_path / "o"), "--no-8k", "--no-resolve-links", "--no-risk"]) == 0
     assert "status=skipped" in out.read_text()
     assert not (tmp_path / "o").exists()
 
@@ -396,7 +396,7 @@ def _run_main(tmp_path, monkeypatch, status, rows_fresh, rows_committed):
     monkeypatch.delenv("BUTTONDOWN_API_KEY", raising=False)
     out = tmp_path / "o"
     rc = dg.main(["--db", fresh_db, "--fallback-db", committed_db, "--ingest-status", str(st_path),
-                  "--out", str(out), "--no-8k", "--no-resolve-links"])
+                  "--out", str(out), "--no-8k", "--no-resolve-links", "--no-risk"])
     return rc, (tmp_path / "gh_out").read_text(), out
 
 

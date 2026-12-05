@@ -10,6 +10,7 @@ from data_mode import is_edgar_only
 from page_flow import end_page
 from data_quality import load_trades
 from edgar_views import render_insider_trades
+import risk_views
 
 # edgar_only（招待制ベータ）では株価・騰落率・株価チャートを出さず、yfinance は import もしない（data_mode.py）。
 # セクターは SEC の Submissions API の SIC 大分類で置き換える（sec_company.py）。
@@ -199,6 +200,7 @@ ticker_summary = df_filtered.groupby('ticker').agg({
 ticker_summary['avg_price'] = ticker_summary['total_value'] / ticker_summary['total_shares']
 
 ticker_summary = ticker_summary.sort_values(by='total_value', ascending=False).head(20).reset_index(drop=True)
+ticker_summary.insert(1, 'verdict', ticker_summary['ticker'].map(risk_views.badge))  # 「買わない」「注意」（buy_risk.py）
 
 if not ticker_summary.empty:
     if not EDGAR_ONLY:
@@ -217,6 +219,7 @@ if not ticker_summary.empty:
         height=240, # スマホでもスクロールしやすくするためコンパクトに設定
         column_config={
             "ticker": "銘柄コード",
+            "verdict": "判定",
             "total_value": "総買い額",
             "total_shares": "総株数",
             "trades_count": "取引件数",
@@ -269,6 +272,8 @@ if not ticker_trades.empty:
         </div>
     """, unsafe_allow_html=True)
     
+    risk_views.render_verdict(current_ticker)  # 「買わない」「注意」の判定と理由
+
     # メタ情報ダッシュボード
     top_insider_row = ticker_trades.groupby(['insider', 'position'])['total_value'].sum().idxmax()
     st.markdown(f"""

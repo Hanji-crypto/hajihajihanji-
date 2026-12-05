@@ -60,6 +60,14 @@ jobs:
             python a5_backfill_v3.py --daily --lookback-days "${{ github.event.inputs.lookback_days || '5' }}" --max-minutes 120
           fi
 
+      - name: Judge recent buys (buy_risk.json)
+        # 直近30日に買いのある銘柄に「買わない」「注意」を付ける（buy_risk.py。SEC EDGAR だけ・汎用の User-Agent）。
+        # 失敗・時間切れでも、取り込んだ insider.db のコミットは止めない（判定は前回のまま。画面は「未判定」か前回の判定）。
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 40
+        run: python buy_risk.py --max-minutes 30
+
       - name: Show DB Status
         if: ${{ !cancelled() }}   # 取得が失敗・時間切れでも、DBの到達点をRunのサマリに残す
         run: |
@@ -90,7 +98,7 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add insider.db filing_links.json
+          git add insider.db filing_links.json buy_risk.json
           if git diff --staged --quiet; then
             echo "変更なし: コミットをスキップします"
             exit 0

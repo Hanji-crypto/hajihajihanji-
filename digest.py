@@ -120,6 +120,7 @@ class CompanyPick:
     recent_filings_30d: int = 0
     recent_insiders_30d: int = 0
     eight_k: list[dict] = field(default_factory=list)  # [{"items": [...], "url": ...}]
+    verdict: dict | None = None  # 「買わない」「注意」の判定（buy_risk.py）。None = 取れなかった（データ欠損）
 
     @property
     def is_cluster(self) -> bool:
@@ -248,6 +249,69 @@ def select_top(raw: pd.DataFrame, target: date, n: int = TOP_N) -> list[CompanyP
             recent_insiders_30d=int(r["insider"].fillna("").str.strip().str.upper().nunique()),
         ))
     return picks
+
+
+# ---------------------------------------------------------------- 「買わない」「注意」の判定（buy_risk.py）
+RISK_BUDGET_SEC = 240
+
+
+def refresh_risk(db_path: str, target: date, out_path: str | None = None, deadline: float | None = None,
+                 sec=None) -> str | None:
+    """対象日に買いのある銘柄を判定して buy_risk.json（作業コピー）に書く。失敗したら理由を返す（Top5 は判定なしで送る）。
+
+    Top5 を選ぶ前に流す: 買い手が発行体と取引中の会社の書類（SVRE を買った VisionWave など）を数えないため。"""
+    import buy_risk
+
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        try:
+            tks = [r[0] for r in conn.execute(
+                "SELECT DISTINCT ticker FROM insider_trades WHERE substr(filing_date, 1, 10) = ?", (target.isoformat(),))]
+        finally:
+            conn.close()
+        from data_quality import normalize_ticker
+
+        tks = sorted({t for t in map(normalize_ticker, tks) if t})
+        if not tks:
+            return None
+        buy_risk.refresh(db_path, out_path, target.isoformat(), sec or buy_risk.Sec(),
+                         deadline=deadline or time.time() + RISK_BUDGET_SEC, tickers=tks, log=lambda m: None)
+        return None
+    except Exception as ex:  # noqa: BLE001  判定が取れなくても Top5 は送る（各社に「データ欠損」と書く）
+        return f"{type(ex).__name__}: {ex}"
+
+
+def attach_verdicts(picks: list[CompanyPick], target: date, store: dict | None = None) -> None:
+    import buy_risk
+
+    store = buy_risk.load_verdicts() if store is None else store
+    for p in picks:
+        v = buy_risk.verdict_of(store, p.ticker)
+        p.verdict = v if v and v.get("asof", "") >= target.isoformat() else None
+
+
+def _verdict_line(p: CompanyPick) -> str:
+    v = p.verdict
+    if v is None:
+        return "判定: データ欠損（SEC の書類を確かめられなかった）"
+    lv = v.get("level", "")
+    head = {"買わない": "買わない（インサイダー買いがあるが、危険の目安に当たる）", "注意": "注意"}.get(lv, "危険の目安に当たらない")
+    reasons = "・".join(f"{r['label']}" + (f"（{r['date']}）" if r.get("date") else "") for r in v.get("reasons", [])[:4])
+    gaps = v.get("gaps") or []
+    return (f"判定: {head}" + (f" — {reasons}" if reasons else "")
+            + (f"／データ欠損: {'・'.join(gaps[:3])}" if gaps else ""))
+
+
+def _verdict_links(p: CompanyPick) -> list[tuple[str, str]]:
+    if not p.verdict:
+        return []
+    seen, out = set(), []
+    for r in p.verdict.get("reasons", []):
+        u = r.get("url", "")
+        if u.startswith("https://www.sec.gov/") and u not in seen:
+            seen.add(u)
+            out.append((r["label"], u))
+    return out[:4]
 
 
 # ---------------------------------------------------------------- 8-K（SEC Submissions API）
@@ -476,12 +540,14 @@ def build_digest(picks: list[CompanyPick], target: date, fetched_at: datetime | 
     t = [subject, "", summary] + ([freshness_note] if freshness_note else []) + [""]
     for p in picks:
         t += [
-            f"{p.rank}. {p.company}（{p.ticker}）",
+            f"{p.rank}. {p.company}（{p.ticker}）" + ("【買わない】" if p.verdict and p.verdict.get("level") == "買わない" else ""),
             f"   合計金額: {_usd(p.total_value)} / 株数: {p.shares:,.0f} 株 / 平均単価: {_price(p.avg_price)}",
             f"   内部者: {_insider_line(p)}",
             f"   取引日: {_trade_dates(p)} / 提出日: {p.filing_date}",
             f"   {_recent_line(p)}",
+            f"   {_verdict_line(p)}",
         ]
+        t += [f"   判定の根拠: {label} {u}" for label, u in _verdict_links(p)]
         t += [f"   同じ日の {_eight_k_line(e)}  {e['url']}" for e in p.eight_k]
         t += [f"   原典: {label} {u}" for label, u in _filing_links(p)]
         if config.dashboard_link(p.ticker):
@@ -504,6 +570,8 @@ def build_digest(picks: list[CompanyPick], target: date, fetched_at: datetime | 
             ("内部者", e(_insider_line(p))),
             ("取引日・提出日", e(f"{_trade_dates(p)} / {p.filing_date}")),
             ("直近30日", e(_recent_line(p))),
+            ("判定", e(_verdict_line(p).removeprefix("判定: "))
+             + "".join(f"<br>{a(u, label)}" for label, u in _verdict_links(p))),
         ]
         for k in p.eight_k:
             rows.append(("同じ日の 8-K", a(k["url"], _eight_k_line(k))))
@@ -514,10 +582,11 @@ def build_digest(picks: list[CompanyPick], target: date, fetched_at: datetime | 
             f'<tr><td style="padding:4px 8px 4px 0;color:#6B7280;white-space:nowrap;vertical-align:top;">{e(k)}</td>'
             f'<td style="padding:4px 0;vertical-align:top;">{v}</td></tr>' for k, v in rows
         )
+        no_buy = bool(p.verdict and p.verdict.get("level") == "買わない")
         cards.append(
-            '<div style="border:1px solid #E5E7EB;border-radius:8px;padding:12px 16px;margin:0 0 12px;">'
+            f'<div style="border:1px solid {"#DC2626" if no_buy else "#E5E7EB"};border-radius:8px;padding:12px 16px;margin:0 0 12px;">'
             f'<div style="font-size:16px;font-weight:bold;margin:0 0 6px;">{p.rank}. {e(p.company)}'
-            f'（{e(p.ticker)}）</div>'
+            f'（{e(p.ticker)}）' + ('<span style="color:#DC2626;">【買わない】</span>' if no_buy else "") + '</div>'
             f'<table style="border-collapse:collapse;font-size:14px;">{body_rows}</table></div>'
         )
     unsub_html = (f"配信停止: {a(unsubscribe, '配信を停止する')}" if unsubscribe
@@ -610,6 +679,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="digest_out")
     ap.add_argument("--dry-run", action="store_true", help="キーがあっても送らない")
     ap.add_argument("--no-8k", action="store_true", help="8-K を SEC に問い合わせない")
+    ap.add_argument("--no-risk", action="store_true", help="「買わない」「注意」の判定を SEC に問い合わせない（各社に欠損と書く）")
     ap.add_argument("--no-resolve-links", action="store_true",
                     help="filing_links.json に無い書類の原典リンクを、その場で SEC に問い合わせて解決しない"
                          "（発行体の Form 4 一覧のままにする）")
@@ -634,6 +704,7 @@ def main(argv=None) -> int:
         return 0
     target = fresh.target
     since = (pd.Timestamp(target) - pd.Timedelta(days=CLUSTER_WINDOW_DAYS - 1)).date()
+    risk_error = "--no-risk" if args.no_risk else refresh_risk(db, target)
     picks = select_top(load_raw(db, since, target), target)
     _set_output("target_date", target.isoformat())
     if not picks:
@@ -643,6 +714,8 @@ def main(argv=None) -> int:
         return 0
 
     failed_8k = [] if args.no_8k else attach_8k(picks, target)
+    if not args.no_risk:
+        attach_verdicts(picks, target)
     # 原典リンク: filing_links.json に無い書類（当日の取り込み分など）は、その場で表示用 HTML に解決する（最大60秒）
     failed_links = [] if args.no_resolve_links else resolve_links(picks, deadline=time.time() + 60)
     config = DigestConfig.from_env()
@@ -667,6 +740,8 @@ def main(argv=None) -> int:
              f"- 配信: **{result.mode}** — {result.detail}"]
     if missing:
         lines.append(f"- 未設定: {', '.join(missing)}（文面には「未設定」と出ます）")
+    lines.append("- 判定: " + "、".join(f"{p.ticker} {(p.verdict or {}).get('level') or ('欠損' if p.verdict is None else 'なし')}"
+                                         for p in picks) + (f"（判定の取得に失敗: {risk_error}）" if risk_error else ""))
     if failed_8k:
         lines.append(f"- 8-K を確認できなかった銘柄: {', '.join(failed_8k)}")
     if failed_links:

@@ -21,6 +21,7 @@ from charts import (
 )
 from guide_renderer import render_market_diagnostic_and_guide
 from data_mode import is_edgar_only
+import risk_views
 from page_flow import end_page
 from edgar_views import render_insider_trades
 
@@ -124,13 +125,17 @@ if not df_screener.empty:
     df_screener_display["平均取得単価 ($)"] = df_screener_display["平均取得単価 ($)"].map(lambda x: f"${x:.2f}" if pd.notna(x) else "N/A")
     df_screener_display["直近取引日"] = df_screener_display["直近取引日"].dt.strftime('%Y-%m-%d')
     df_screener_display["統計的確実性スコア (%)"] = df_screener_display["統計的確実性スコア (%)"].map(lambda x: f"{x:.1f}%")
+    df_screener_display["判定"] = df_screener_display["ティッカー"].map(risk_views.badge)
 
     st.dataframe(
-        df_screener_display[["ティッカー", "企業名", "ネット・フロー ($)", "総買い額 ($)", "総売り額 ($)", "平均取得単価 ($)", "主なインサイダー", "直近取引日", "取引回数", "統計的確実性スコア (%)"]],
+        df_screener_display[["ティッカー", "判定", "企業名", "ネット・フロー ($)", "総買い額 ($)", "総売り額 ($)", "平均取得単価 ($)", "主なインサイダー", "直近取引日", "取引回数", "統計的確実性スコア (%)"]],
         width="stretch", hide_index=True, height=240
     )
 
 st.markdown("---")
+
+# 選んだ銘柄の「買わない」「注意」の判定と理由（buy_risk.py。EDGAR だけで作るので両方のモードで出す）
+risk_views.render_verdict(current_ticker)
 
 # ==============================================================================
 # 3.5 EDGAR のみ（招待制ベータ）: 選んだ銘柄の Form 4 取引の一覧で終える
