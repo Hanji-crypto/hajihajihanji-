@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-23",
- "generated_utc": "2026-12-24T04:45Z",
+ "generated_utc": "2026-12-25T04:43Z",
  "rules": {
   "hard": [
    "c_equity_line",
@@ -1521,8 +1521,16 @@
    "counted_trades": 2,
    "gaps": [],
    "invalid_trades": [],
-   "level": "",
-   "reasons": [],
+   "level": "注意",
+   "reasons": [
+    {
+     "code": "e_loi",
+     "date": "2026-12-21",
+     "detail": "直近180日の書類 3 件（最新 8-K 2026-12-21）",
+     "label": "拘束力の無い基本合意・条件の合意が多い",
+     "url": "https://www.sec.gov/Archives/edgar/data/1838406/000110465926139349/tm2632270d1_ex10-1.htm"
+    }
+   ],
    "ticker": "BKV"
   },
   "BLMN": {
@@ -2509,9 +2517,7 @@
    "cik": "0000023194",
    "company": "COMSTOCK RESOURCES INC",
    "counted_trades": 1,
-   "gaps": [
-    "全文検索（直近 12 か月の株式併合）"
-   ],
+   "gaps": [],
    "invalid_trades": [],
    "level": "注意",
    "reasons": [
@@ -2808,7 +2814,7 @@
      "date": "2026-08-25",
      "detail": "直近180日に 1 件（最新 S-3 2026-08-25）",
      "label": "登録届出（S-1・S-3・F-1・F-3）",
-     "url": "https://www.sec.gov/Archives/edgar/data/1318484/000110465926100569/tm2623811d1_ex-filingfees.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1318484/000110465926100569/tm2623811-1_s3.htm"
     }
    ],
    "ticker": "CTRN"
@@ -3159,7 +3165,7 @@
      "date": "2026-09-30",
      "detail": "直近180日に 1 件（最新 F-1 2026-09-30）",
      "label": "登録届出（S-1・S-3・F-1・F-3）",
-     "url": "https://www.sec.gov/Archives/edgar/data/2058584/000149315226045008/ex107.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2058584/000149315226045008/formf-1.htm"
     }
    ],
    "ticker": "DKI"
@@ -3625,9 +3631,7 @@
    "cik": "0001726126",
    "company": "Epsilon Energy Ltd.",
    "counted_trades": 1,
-   "gaps": [
-    "全文検索（継続企業の注記（going concern））"
-   ],
+   "gaps": [],
    "invalid_trades": [],
    "level": "注意",
    "reasons": [
@@ -4881,7 +4885,7 @@
      "date": "2026-08-24",
      "detail": "直近180日に 1 件（最新 S-3 2026-08-24）",
      "label": "登録届出（S-1・S-3・F-1・F-3）",
-     "url": "https://www.sec.gov/Archives/edgar/data/1444192/000114036126034189/ny20080485x1_ex107.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1444192/000114036126034189/ny20080485x1_s3.htm"
     },
     {
      "code": "a_entity",
@@ -8401,10 +8405,10 @@
    "reasons": [
     {
      "code": "d_reverse_split",
-     "date": "2025-12-23",
-     "detail": "6-K 2025-12-23",
+     "date": "2026-12-21",
+     "detail": "6-K 2026-12-21",
      "label": "直近 12 か月の株式併合",
-     "url": "https://www.sec.gov/Archives/edgar/data/1876431/000162828025058673/ex41-preneticsxwarrantexch.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1876431/000162828026080711/exhibit993-mda.htm"
     },
     {
      "code": "c_shelf",
@@ -8489,9 +8493,7 @@
    "cik": "0001043961",
    "company": "Precipio, Inc.",
    "counted_trades": 2,
-   "gaps": [
-    "全文検索（転換社債・転換手形）"
-   ],
+   "gaps": [],
    "invalid_trades": [],
    "level": "注意",
    "reasons": [
@@ -9630,9 +9632,7 @@
    "cik": "0000764038",
    "company": "SouthState Bank Corp",
    "counted_trades": 1,
-   "gaps": [
-    "全文検索（拘束力の無い基本合意・条件の合意が多い）"
-   ],
+   "gaps": [],
    "invalid_trades": [],
    "level": "注意",
    "reasons": [
