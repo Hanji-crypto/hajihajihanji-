@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-23",
- "generated_utc": "2026-12-25T04:43Z",
+ "generated_utc": "2026-12-26T04:43Z",
  "rules": {
   "hard": [
    "c_equity_line",
@@ -5931,6 +5931,13 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1841330/000121390026092672/ea0302993-8k_pasithea.htm"
     },
     {
+     "code": "d_reverse_split",
+     "date": "2026-12-23",
+     "detail": "8-K 2026-12-23",
+     "label": "直近 12 か月の株式併合",
+     "url": "https://www.sec.gov/Archives/edgar/data/1841330/000121390026132573/ea0316351-8k_pasithea.htm"
+    },
+    {
      "code": "d_going_concern",
      "date": "2026-11-13",
      "detail": "10-Q 2026-11-13",
@@ -8227,13 +8234,6 @@
    "level": "注意",
    "reasons": [
     {
-     "code": "c_atm",
-     "date": "2026-12-11",
-     "detail": "直近180日の書類 2 件（最新 8-K 2026-12-11）",
-     "label": "ATM（市場で随時売る増資）",
-     "url": "https://www.sec.gov/Archives/edgar/data/1803914/000119312526494477/d163547dex101.htm"
-    },
-    {
      "code": "c_offering",
      "date": "2026-12-10",
      "detail": "直近180日に 1 件（最新 424B5 2026-12-10）",
@@ -8405,10 +8405,10 @@
    "reasons": [
     {
      "code": "d_reverse_split",
-     "date": "2026-12-21",
-     "detail": "6-K 2026-12-21",
+     "date": "2025-12-23",
+     "detail": "6-K 2025-12-23",
      "label": "直近 12 か月の株式併合",
-     "url": "https://www.sec.gov/Archives/edgar/data/1876431/000162828026080711/exhibit993-mda.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/1876431/000162828025058673/ex41-preneticsxwarrantexch.htm"
     },
     {
      "code": "c_shelf",
