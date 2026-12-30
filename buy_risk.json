@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-28",
- "generated_utc": "2026-12-29T04:41Z",
+ "generated_utc": "2026-12-30T04:35Z",
  "rules": {
   "hard": [
    "c_equity_line",
@@ -4747,7 +4747,7 @@
      "date": "2026-10-14",
      "detail": "直近180日に 1 件（最新 424B7 2026-10-14）",
      "label": "募集・転売の目論見書（424B）",
-     "url": "https://www.sec.gov/Archives/edgar/data/2055592/000110465926115766/tm2626033d6_ex-filingfees.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2055592/000110465926115766/tm2626033-6_424b7.htm"
     },
     {
      "code": "c_shelf",
@@ -6477,16 +6477,8 @@
    "counted_trades": 2,
    "gaps": [],
    "invalid_trades": [],
-   "level": "注意",
-   "reasons": [
-    {
-     "code": "e_pivot",
-     "date": "2026-12-28",
-     "detail": "旧名 Life360, Inc.（2026-12-28 まで）",
-     "label": "社名の変更（事業の乗り換え）",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1581760&type=&dateb=&owner=include&count=40"
-    }
-   ],
+   "level": "",
+   "reasons": [],
    "ticker": "LIF"
   },
   "LILA": {
@@ -7755,7 +7747,7 @@
      "date": "2026-08-19",
      "detail": "直近180日に 3 件（最新 S-3 2026-08-19）",
      "label": "登録届出（S-1・S-3・F-1・F-3）",
-     "url": "https://www.sec.gov/Archives/edgar/data/788611/000149315226039191/ex107.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/788611/000149315226039191/forms-3.htm"
     },
     {
      "code": "e_loi",
@@ -10801,16 +10793,8 @@
    "counted_trades": 3,
    "gaps": [],
    "invalid_trades": [],
-   "level": "注意",
-   "reasons": [
-    {
-     "code": "e_pivot",
-     "date": "2026-12-28",
-     "detail": "旧名 UNIVERSAL TECHNICAL INSTITUTE INC（2026-12-28 まで）",
-     "label": "社名の変更（事業の乗り換え）",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1261654&type=&dateb=&owner=include&count=40"
-    }
-   ],
+   "level": "",
+   "reasons": [],
    "ticker": "UTI"
   },
   "UVV": {
@@ -11034,7 +11018,9 @@
    "cik": "0000883237",
    "company": "VIRTUS INVESTMENT PARTNERS, INC.",
    "counted_trades": 1,
-   "gaps": [],
+   "gaps": [
+    "全文検索（拘束力の無い基本合意・条件の合意が多い）"
+   ],
    "invalid_trades": [],
    "level": "",
    "reasons": [],
