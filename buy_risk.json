@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-28",
- "generated_utc": "2026-12-30T04:35Z",
+ "asof": "2026-12-30",
+ "generated_utc": "2026-12-31T04:40Z",
  "rules": {
   "hard": [
    "c_equity_line",
@@ -72,7 +72,7 @@
    "ticker": "ABCL"
   },
   "ABEO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000318306",
    "company": "ABEONA THERAPEUTICS INC.",
    "counted_trades": 1,
@@ -105,7 +105,7 @@
    "ticker": "ABEO"
   },
   "ABSI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001672688",
    "company": "Absci Corp",
    "counted_trades": 2,
@@ -116,7 +116,7 @@
    "ticker": "ABSI"
   },
   "ABTC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001755953",
    "company": "American Bitcoin Corp.",
    "counted_trades": 3,
@@ -142,7 +142,7 @@
    "ticker": "ABTC"
   },
   "ADEA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001803696",
    "company": "Adeia Inc.",
    "counted_trades": 1,
@@ -291,7 +291,7 @@
    "ticker": "ALNY"
   },
   "AMCI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001937891",
    "company": "AMC Robotics Corp",
    "counted_trades": 1,
@@ -369,7 +369,7 @@
    "ticker": "AMH"
   },
   "AMPX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001899287",
    "company": "Amprius Technologies, Inc.",
    "counted_trades": 1,
@@ -402,7 +402,7 @@
    "ticker": "ANAB"
   },
   "ANGX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001865200",
    "company": "Angel Studios, Inc.",
    "counted_trades": 2,
@@ -516,7 +516,7 @@
    "ticker": "ANVS"
   },
   "AOMC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000798528",
    "company": "American Ocean Minerals Corp",
    "counted_trades": 1,
@@ -534,7 +534,7 @@
     {
      "code": "c_toxic_convert",
      "date": "2026-11-24",
-     "detail": "直近180日の書類 4 件（最新 8-K 2026-11-24）",
+     "detail": "直近180日の書類 3 件（最新 8-K 2026-11-24）",
      "label": "転換社債・転換手形",
      "url": "https://www.sec.gov/Archives/edgar/data/798528/000119312526472931/d191731dex103.htm"
     },
@@ -570,7 +570,7 @@
    "ticker": "AOMC"
   },
   "AOUT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001808997",
    "company": "American Outdoor Brands, Inc.",
    "counted_trades": 1,
@@ -581,7 +581,7 @@
    "ticker": "AOUT"
   },
   "APA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001841666",
    "company": "APA Corp",
    "counted_trades": 1,
@@ -611,7 +611,7 @@
    "ticker": "APC"
   },
   "APEI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001201792",
    "company": "AMERICAN PUBLIC EDUCATION INC",
    "counted_trades": 1,
@@ -622,10 +622,10 @@
    "ticker": "APEI"
   },
   "API": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001802883",
    "company": "Agora, Inc.",
-   "counted_trades": 9,
+   "counted_trades": 10,
    "gaps": [
     "発行済み株数（XBRL に無い）"
    ],
@@ -634,8 +634,8 @@
    "reasons": [
     {
      "code": "e_pivot",
-     "date": "2026-12-28",
-     "detail": "旧名 Agora, Inc.（2026-12-28 まで）",
+     "date": "2026-12-30",
+     "detail": "旧名 Agora, Inc.（2026-12-30 まで）",
      "label": "社名の変更（事業の乗り換え）",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1802883&type=&dateb=&owner=include&count=40"
     }
@@ -643,7 +643,7 @@
    "ticker": "API"
   },
   "APLD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001144879",
    "company": "Applied Digital Corp.",
    "counted_trades": 2,
@@ -669,7 +669,7 @@
    "ticker": "APLD"
   },
   "ARAY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001138723",
    "company": "ACCURAY INC",
    "counted_trades": 1,
@@ -716,7 +716,7 @@
    "ticker": "ARAY"
   },
   "ARKR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000779544",
    "company": "ARK RESTAURANTS CORP",
    "counted_trades": 1,
@@ -738,7 +738,7 @@
    "ticker": "ARLO"
   },
   "ARQQ": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001859690",
    "company": "Arqit Quantum Inc.",
    "counted_trades": 1,
@@ -757,7 +757,7 @@
    "ticker": "ARQQ"
   },
   "ASND": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001612042",
    "company": "Ascendis Pharma A/S",
    "counted_trades": 1,
@@ -806,7 +806,7 @@
    "ticker": "ASPE"
   },
   "ASPS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001462418",
    "company": "ALTISOURCE PORTFOLIO SOLUTIONS S.A.",
    "counted_trades": 1,
@@ -878,7 +878,7 @@
    "ticker": "ASTS"
   },
   "ATCH": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001963088",
    "company": "AtlasClear Holdings, Inc.",
    "counted_trades": 1,
@@ -917,7 +917,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.0529 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.0529 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -932,7 +932,7 @@
    "ticker": "ATCH"
   },
   "ATEC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001350653",
    "company": "Alphatec Holdings, Inc.",
    "counted_trades": 1,
@@ -962,7 +962,7 @@
    "ticker": "AUDC"
   },
   "AUGO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001468642",
    "company": "Aura Minerals Inc.",
    "counted_trades": 1,
@@ -1022,7 +1022,7 @@
    "ticker": "AVK"
   },
   "AVTR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001722482",
    "company": "Avantor, Inc.",
    "counted_trades": 2,
@@ -1091,7 +1091,7 @@
    "ticker": "BA"
   },
   "BANC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001169770",
    "company": "BANC OF CALIFORNIA, INC.",
    "counted_trades": 1,
@@ -1102,7 +1102,7 @@
    "ticker": "BANC"
   },
   "BBCI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001986694",
    "company": "Bradbury Capital Inc.",
    "counted_trades": 7,
@@ -1123,7 +1123,7 @@
    "ticker": "BBCI"
   },
   "BBDC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001379785",
    "company": "Barings BDC, Inc.",
    "counted_trades": 1,
@@ -1134,21 +1134,21 @@
    "ticker": "BBDC"
   },
   "BBTX": {
-   "asof": "2026-12-03",
+   "asof": "2026-12-30",
    "cik": "0002044950",
    "company": "Bambusa Therapeutics, Inc.",
    "counted_trades": 1,
-   "gaps": [
-    "発行済み株数（XBRL に無い）",
-    "全文検索（株を随時売る枠（SEPA・equity line））",
-    "全文検索（転換社債・転換手形）",
-    "全文検索（直近 12 か月の株式併合）",
-    "全文検索（継続企業の注記（going concern））",
-    "全文検索（拘束力の無い基本合意・条件の合意が多い）"
-   ],
+   "gaps": [],
    "invalid_trades": [],
-   "level": "注意",
+   "level": "買わない",
    "reasons": [
+    {
+     "code": "c_equity_line",
+     "date": "2026-10-26",
+     "detail": "直近180日の書類 1 件（最新 S-1/A 2026-10-26）",
+     "label": "株を随時売る枠（SEPA・equity line）",
+     "url": "https://www.sec.gov/Archives/edgar/data/2044950/000162828026067119/bambusa-sx1a1.htm"
+    },
     {
      "code": "c_offering",
      "date": "2026-10-30",
@@ -1161,13 +1161,13 @@
      "date": "2026-10-26",
      "detail": "直近180日に 2 件（最新 S-1/A 2026-10-26）",
      "label": "登録届出（S-1・S-3・F-1・F-3）",
-     "url": "https://www.sec.gov/Archives/edgar/data/2044950/000162828026067119/bambusa-sx1a1.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2044950/000162828026067119/bambusas1a-exfilingfees.htm"
     }
    ],
    "ticker": "BBTX"
   },
   "BBW": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001113809",
    "company": "BUILD-A-BEAR WORKSHOP INC",
    "counted_trades": 1,
@@ -1221,7 +1221,7 @@
    "ticker": "BETA"
   },
   "BFC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001746109",
    "company": "Bank First Corp",
    "counted_trades": 1,
@@ -1259,7 +1259,7 @@
    "ticker": "BFH"
   },
   "BG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001996862",
    "company": "Bunge Global SA",
    "counted_trades": 2,
@@ -1278,7 +1278,7 @@
    "ticker": "BG"
   },
   "BGDE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001218683",
    "company": "Big Digital Energy, Inc.",
    "counted_trades": 2,
@@ -1346,7 +1346,7 @@
    "ticker": "BGDE"
   },
   "BGH": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001521404",
    "company": "BARINGS GLOBAL SHORT DURATION HIGH YIELD FUND",
    "counted_trades": 1,
@@ -1370,7 +1370,7 @@
    "ticker": "BGS"
   },
   "BH": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001726173",
    "company": "Biglari Holdings Inc.",
    "counted_trades": 3,
@@ -1381,7 +1381,7 @@
    "ticker": "BH"
   },
   "BHR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001574085",
    "company": "Braemar Hotels & Resorts Inc.",
    "counted_trades": 2,
@@ -1418,7 +1418,7 @@
    "ticker": "BHRB"
   },
   "BHVN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001935979",
    "company": "Biohaven Ltd.",
    "counted_trades": 3,
@@ -1512,7 +1512,7 @@
    "ticker": "BIAF"
   },
   "BKD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001332349",
    "company": "Brookdale Senior Living Inc.",
    "counted_trades": 1,
@@ -1541,7 +1541,7 @@
    "ticker": "BKR"
   },
   "BKV": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001838406",
    "company": "BKV Corp",
    "counted_trades": 2,
@@ -1598,7 +1598,7 @@
    "ticker": "BLX"
   },
   "BNC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001482541",
    "company": "BNB Standard Corp",
    "counted_trades": 1,
@@ -1638,7 +1638,7 @@
    "ticker": "BNC"
   },
   "BNGO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001411690",
    "company": "Bionano Genomics, Inc.",
    "counted_trades": 1,
@@ -1663,7 +1663,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.871 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.871 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -1748,10 +1748,10 @@
    "ticker": "BOOT"
   },
   "BORR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001715497",
    "company": "Borr Drilling Ltd",
-   "counted_trades": 5,
+   "counted_trades": 6,
    "gaps": [],
    "invalid_trades": [],
    "level": "注意",
@@ -1767,10 +1767,10 @@
    "ticker": "BORR"
   },
   "BPRE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001551047",
    "company": "Bluerock Private Real Estate Fund",
-   "counted_trades": 6,
+   "counted_trades": 7,
    "gaps": [
     "発行済み株数（XBRL に無い）"
    ],
@@ -1788,7 +1788,7 @@
    "ticker": "BPRE"
   },
   "BPRN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001913971",
    "company": "Princeton Bancorp, Inc.",
    "counted_trades": 1,
@@ -1818,7 +1818,7 @@
    "ticker": "BRK.B"
   },
   "BRSL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001619762",
    "company": "Brightstar Lottery PLC",
    "counted_trades": 1,
@@ -1856,7 +1856,7 @@
    "ticker": "BRSP"
   },
   "BSM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001621434",
    "company": "Black Stone Minerals, L.P.",
    "counted_trades": 1,
@@ -1869,7 +1869,7 @@
    "ticker": "BSM"
   },
   "BTMD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001819253",
    "company": "biote Corp.",
    "counted_trades": 1,
@@ -1882,7 +1882,7 @@
    "ticker": "BTMD"
   },
   "BULL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001866364",
    "company": "Webull Corp",
    "counted_trades": 1,
@@ -1924,7 +1924,7 @@
    "ticker": "BULL"
   },
   "BUSE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000314489",
    "company": "FIRST BUSEY CORP /NV/",
    "counted_trades": 1,
@@ -1965,12 +1965,12 @@
    "ticker": "BWFG"
   },
   "BWG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001504545",
    "company": "BrandywineGLOBAL-Global Income Opportunities Fund Inc",
    "counted_trades": 1,
    "gaps": [
-    "発行済み株数（XBRL）"
+    "発行済み株数（XBRL に無い）"
    ],
    "invalid_trades": [],
    "level": "",
@@ -1992,6 +1992,25 @@
    "reasons": [],
    "ticker": "BXMT"
   },
+  "BY": {
+   "asof": "2026-12-30",
+   "cik": "0001702750",
+   "company": "BYLINE BANCORP, INC.",
+   "counted_trades": 1,
+   "gaps": [],
+   "invalid_trades": [],
+   "level": "注意",
+   "reasons": [
+    {
+     "code": "c_offering",
+     "date": "2026-12-15",
+     "detail": "直近180日に 1 件（最新 424B3 2026-12-15）",
+     "label": "募集・転売の目論見書（424B）",
+     "url": "https://www.sec.gov/Archives/edgar/data/1702750/000119312526497708/illinois_state_proxypros.htm"
+    }
+   ],
+   "ticker": "BY"
+  },
   "CACC": {
    "asof": "2026-12-16",
    "cik": "0000885550",
@@ -2004,7 +2023,7 @@
    "ticker": "CACC"
   },
   "CADL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001841387",
    "company": "Candel Therapeutics, Inc.",
    "counted_trades": 1,
@@ -2030,7 +2049,7 @@
    "ticker": "CADL"
   },
   "CAL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000014707",
    "company": "CALERES INC",
    "counted_trades": 1,
@@ -2041,7 +2060,7 @@
    "ticker": "CAL"
   },
   "CAPL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001538849",
    "company": "CrossAmerica Partners LP",
    "counted_trades": 2,
@@ -2063,7 +2082,7 @@
    "ticker": "CAT"
   },
   "CBIO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001253689",
    "company": "CRESCENT BIOPHARMA, INC.",
    "counted_trades": 1,
@@ -2088,7 +2107,7 @@
     {
      "code": "c_shelf",
      "date": "2026-12-18",
-     "detail": "直近180日に 2 件（最新 S-3 2026-12-18）",
+     "detail": "直近180日に 1 件（最新 S-3 2026-12-18）",
      "label": "登録届出（S-1・S-3・F-1・F-3）",
      "url": "https://www.sec.gov/Archives/edgar/data/1253689/000162828026080395/a2026crescent-sx3dec.htm"
     },
@@ -2103,7 +2122,7 @@
    "ticker": "CBIO"
   },
   "CCB": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001437958",
    "company": "COASTAL FINANCIAL CORP",
    "counted_trades": 1,
@@ -2142,7 +2161,7 @@
    "ticker": "CCG"
   },
   "CE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001306830",
    "company": "Celanese Corp",
    "counted_trades": 1,
@@ -2153,7 +2172,7 @@
    "ticker": "CE"
   },
   "CECO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000003197",
    "company": "CECO ENVIRONMENTAL CORP",
    "counted_trades": 1,
@@ -2179,7 +2198,7 @@
    "ticker": "CECO"
   },
   "CGON": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001991792",
    "company": "CG Oncology, Inc.",
    "counted_trades": 1,
@@ -2212,7 +2231,7 @@
    "ticker": "CGON"
   },
   "CHMG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000763563",
    "company": "CHEMUNG FINANCIAL CORP",
    "counted_trades": 1,
@@ -2223,7 +2242,7 @@
    "ticker": "CHMG"
   },
   "CHRN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001549084",
    "company": "ChronoScale Holdings Corp",
    "counted_trades": 1,
@@ -2291,7 +2310,7 @@
    "ticker": "CHRN"
   },
   "CLDI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001855485",
    "company": "Calidi Biotherapeutics, Inc.",
    "counted_trades": 3,
@@ -2330,7 +2349,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.95 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.95 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -2352,7 +2371,7 @@
    "ticker": "CLDI"
   },
   "CLF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000764065",
    "company": "CLEVELAND-CLIFFS INC.",
    "counted_trades": 3,
@@ -2422,7 +2441,7 @@
    "ticker": "CLW"
   },
   "CMCL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000766011",
    "company": "Caledonia Mining Corp Plc",
    "counted_trades": 2,
@@ -2452,7 +2471,7 @@
    "ticker": "CMCO"
   },
   "CMCT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000908311",
    "company": "Creative Media & Community Trust Corp",
    "counted_trades": 3,
@@ -2482,7 +2501,7 @@
    "ticker": "CNH"
   },
   "CNOB": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000712771",
    "company": "ConnectOne Bancorp, Inc.",
    "counted_trades": 1,
@@ -2503,8 +2522,29 @@
    "reasons": [],
    "ticker": "CNXN"
   },
+  "COE": {
+   "asof": "2026-12-30",
+   "cik": "0001659494",
+   "company": "51Talk Online Education Group",
+   "counted_trades": 1,
+   "gaps": [
+    "発行済み株数（XBRL に無い）"
+   ],
+   "invalid_trades": [],
+   "level": "注意",
+   "reasons": [
+    {
+     "code": "d_going_concern",
+     "date": "2026-04-23",
+     "detail": "20-F 2026-04-23",
+     "label": "継続企業の注記（going concern）",
+     "url": "https://www.sec.gov/Archives/edgar/data/1659494/000110465926047273/coe-20251231x20f.htm"
+    }
+   ],
+   "ticker": "COE"
+  },
   "COFS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000803164",
    "company": "CHOICEONE FINANCIAL SERVICES INC",
    "counted_trades": 1,
@@ -2515,7 +2555,7 @@
    "ticker": "COFS"
   },
   "COHR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000820318",
    "company": "COHERENT CORP.",
    "counted_trades": 1,
@@ -2526,7 +2566,7 @@
    "ticker": "COHR"
   },
   "COSM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001474167",
    "company": "Cosmos Health Inc.",
    "counted_trades": 3,
@@ -2621,7 +2661,7 @@
    "ticker": "CRESY"
   },
   "CRH": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000849395",
    "company": "CRH PUBLIC LTD CO",
    "counted_trades": 1,
@@ -2640,7 +2680,7 @@
    "ticker": "CRH"
   },
   "CRK": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000023194",
    "company": "COMSTOCK RESOURCES INC",
    "counted_trades": 1,
@@ -2678,7 +2718,7 @@
    "ticker": "CRMD"
   },
   "CRML": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001951089",
    "company": "Critical Metals Corp.",
    "counted_trades": 1,
@@ -2718,7 +2758,7 @@
    "ticker": "CRML"
   },
   "CRT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000881787",
    "company": "CROSS TIMBERS ROYALTY TRUST",
    "counted_trades": 2,
@@ -2778,7 +2818,7 @@
    "ticker": "CRVO"
   },
   "CSANY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001430162",
    "company": "Cosan S.A.",
    "counted_trades": 1,
@@ -2844,7 +2884,7 @@
    "ticker": "CSQR"
   },
   "CTEV": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001793229",
    "company": "Claritev Corp",
    "counted_trades": 1,
@@ -2928,7 +2968,7 @@
    "ticker": "CTRI"
   },
   "CTRN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001318484",
    "company": "Citi Trends Inc",
    "counted_trades": 1,
@@ -3027,7 +3067,7 @@
    "ticker": "CTVA"
   },
   "CUBI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001488813",
    "company": "Customers Bancorp, Inc.",
    "counted_trades": 1,
@@ -3038,7 +3078,7 @@
    "ticker": "CUBI"
   },
   "CVBF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000354647",
    "company": "CVB FINANCIAL CORP",
    "counted_trades": 1,
@@ -3057,14 +3097,21 @@
    "ticker": "CVBF"
   },
   "CVM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000725363",
    "company": "CEL SCI CORP",
    "counted_trades": 1,
    "gaps": [],
    "invalid_trades": [],
-   "level": "注意",
+   "level": "買わない",
    "reasons": [
+    {
+     "code": "d_late_filing",
+     "date": "2026-12-30",
+     "detail": "直近12か月に 1 件（最新 NT 10-K 2026-12-30）",
+     "label": "決算書類の提出の延期届（NT 10-K・NT 10-Q）",
+     "url": "https://www.sec.gov/Archives/edgar/data/725363/000165495426010891/cvm_nt10k.htm"
+    },
     {
      "code": "c_share_growth",
      "date": "2026-08-14",
@@ -3104,7 +3151,7 @@
    "ticker": "CVS"
   },
   "CVV": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000766792",
    "company": "CVD EQUIPMENT CORP",
    "counted_trades": 1,
@@ -3115,7 +3162,7 @@
    "ticker": "CVV"
   },
   "CWBC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001127371",
    "company": "Community West Bancshares",
    "counted_trades": 1,
@@ -3126,7 +3173,7 @@
    "ticker": "CWBC"
   },
   "CWGL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001562151",
    "company": "Crimson Wine Group, Ltd",
    "counted_trades": 2,
@@ -3137,7 +3184,7 @@
    "ticker": "CWGL"
   },
   "DAL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000027904",
    "company": "DELTA AIR LINES, INC.",
    "counted_trades": 1,
@@ -3210,7 +3257,7 @@
    "ticker": "DDD"
   },
   "DDS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000028917",
    "company": "DILLARD'S, INC.",
    "counted_trades": 1,
@@ -3231,7 +3278,7 @@
    "ticker": "DDS"
   },
   "DEI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001364250",
    "company": "Douglas Emmett Inc",
    "counted_trades": 2,
@@ -3242,7 +3289,7 @@
    "ticker": "DEI"
   },
   "DGICA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000800457",
    "company": "DONEGAL GROUP INC",
    "counted_trades": 3,
@@ -3263,7 +3310,7 @@
    "ticker": "DGICA"
   },
   "DKI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002058584",
    "company": "DarkIris Inc.",
    "counted_trades": 1,
@@ -3311,7 +3358,7 @@
    "ticker": "DKNG"
   },
   "DLX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000027996",
    "company": "DELUXE CORP",
    "counted_trades": 1,
@@ -3322,7 +3369,7 @@
    "ticker": "DLX"
   },
   "DMAC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001401040",
    "company": "DiaMedica Therapeutics Inc.",
    "counted_trades": 1,
@@ -3348,7 +3395,7 @@
    "ticker": "DMAC"
   },
   "DMRA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001800315",
    "company": "Damora Therapeutics, Inc.",
    "counted_trades": 1,
@@ -3421,7 +3468,7 @@
    "ticker": "DOX"
   },
   "DSM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000855887",
    "company": "BNY MELLON STRATEGIC MUNICIPAL BOND FUND, INC.",
    "counted_trades": 3,
@@ -3461,7 +3508,7 @@
    "ticker": "DTI"
   },
   "DXYZ": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001843974",
    "company": "Destiny Tech100 Inc.",
    "counted_trades": 5,
@@ -3510,7 +3557,7 @@
    "ticker": "ECC"
   },
   "ECF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000793040",
    "company": "ELLSWORTH GROWTH & INCOME FUND LTD",
    "counted_trades": 4,
@@ -3542,7 +3589,7 @@
    "ticker": "ECL"
   },
   "ECVT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001708035",
    "company": "Ecovyst Inc.",
    "counted_trades": 1,
@@ -3553,7 +3600,7 @@
    "ticker": "ECVT"
   },
   "ECX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001861974",
    "company": "ECARX Holdings Inc.",
    "counted_trades": 3,
@@ -3580,7 +3627,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.9306 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.9306 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     }
@@ -3588,10 +3635,10 @@
    "ticker": "ECX"
   },
   "EFC": {
-   "asof": "2026-12-18",
+   "asof": "2026-12-30",
    "cik": "0001411342",
    "company": "Ellington Financial Inc.",
-   "counted_trades": 2,
+   "counted_trades": 1,
    "gaps": [],
    "invalid_trades": [],
    "level": "",
@@ -3621,7 +3668,7 @@
    "ticker": "ELTK"
   },
   "ELUT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001708527",
    "company": "ELUTIA INC.",
    "counted_trades": 1,
@@ -3733,7 +3780,7 @@
    "ticker": "EMPD"
   },
   "EP": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000887396",
    "company": "EMPIRE PETROLEUM CORP",
    "counted_trades": 1,
@@ -3780,7 +3827,7 @@
    "ticker": "EP"
   },
   "EPSN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001726126",
    "company": "Epsilon Energy Ltd.",
    "counted_trades": 1,
@@ -3799,7 +3846,7 @@
    "ticker": "EPSN"
   },
   "EQBK": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001227500",
    "company": "EQUITY BANCSHARES INC",
    "counted_trades": 1,
@@ -3831,7 +3878,7 @@
    "ticker": "EQPT"
   },
   "ESE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000866706",
    "company": "ESCO TECHNOLOGIES INC",
    "counted_trades": 1,
@@ -3842,7 +3889,7 @@
    "ticker": "ESE"
   },
   "ESOA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001357971",
    "company": "Energy Services of America CORP",
    "counted_trades": 2,
@@ -3853,7 +3900,7 @@
    "ticker": "ESOA"
   },
   "ET": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001276187",
    "company": "Energy Transfer LP",
    "counted_trades": 1,
@@ -3886,7 +3933,7 @@
    "ticker": "ET"
   },
   "ETN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001551182",
    "company": "Eaton Corp plc",
    "counted_trades": 1,
@@ -3937,7 +3984,7 @@
    "ticker": "ETRA"
   },
   "FBDT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001892704",
    "company": "First Breach, Inc.",
    "counted_trades": 1,
@@ -4010,7 +4057,7 @@
    "ticker": "FBIO"
   },
   "FBLG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001958777",
    "company": "FibroBiologics, Inc.",
    "counted_trades": 1,
@@ -4063,7 +4110,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.0553 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.0553 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -4096,7 +4143,7 @@
    "ticker": "FBRT"
   },
   "FCPT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001650132",
    "company": "Four Corners Property Trust, Inc.",
    "counted_trades": 1,
@@ -4115,12 +4162,13 @@
    "ticker": "FCPT"
   },
   "FECOF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001818416",
    "company": "First Eagle Credit Opportunities Fund",
    "counted_trades": 1,
    "gaps": [
-    "発行済み株数（XBRL に無い）"
+    "発行済み株数（XBRL に無い）",
+    "全文検索（拘束力の無い基本合意・条件の合意が多い）"
    ],
    "invalid_trades": [],
    "level": "注意",
@@ -4166,7 +4214,7 @@
    "ticker": "FIP"
   },
   "FIVN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001288847",
    "company": "Five9, Inc.",
    "counted_trades": 2,
@@ -4177,7 +4225,7 @@
    "ticker": "FIVN"
   },
   "FLG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000910073",
    "company": "FLAGSTAR BANK, NATIONAL ASSOCIATION",
    "counted_trades": 1,
@@ -4229,7 +4277,7 @@
    "ticker": "FLNA"
   },
   "FLNC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001868941",
    "company": "Fluence Energy, Inc.",
    "counted_trades": 1,
@@ -4255,7 +4303,7 @@
    "ticker": "FLOC"
   },
   "FMFG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001698022",
    "company": "Farmers & Merchants Bancshares, Inc.",
    "counted_trades": 1,
@@ -4312,7 +4360,7 @@
    "ticker": "FRD"
   },
   "FRHC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000924805",
    "company": "Freedom Holding Corp.",
    "counted_trades": 1,
@@ -4338,7 +4386,7 @@
    "ticker": "FRHC"
   },
   "FRME": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000712534",
    "company": "FIRST MERCHANTS CORP",
    "counted_trades": 1,
@@ -4416,7 +4464,7 @@
    "ticker": "FRPH"
   },
   "FSBC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001275168",
    "company": "FIVE STAR BANCORP",
    "counted_trades": 2,
@@ -4442,7 +4490,7 @@
    "ticker": "FSBC"
   },
   "FSCO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001568194",
    "company": "FS Credit Opportunities Corp.",
    "counted_trades": 2,
@@ -4455,7 +4503,7 @@
    "ticker": "FSCO"
   },
   "FULC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001680581",
    "company": "Fulcrum Slate Medicines, Inc.",
    "counted_trades": 1,
@@ -4488,7 +4536,7 @@
    "ticker": "FULC"
   },
   "FUN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001999001",
    "company": "Six Flags Entertainment Corporation/NEW",
    "counted_trades": 2,
@@ -4498,8 +4546,21 @@
    "reasons": [],
    "ticker": "FUN"
   },
+  "FUND": {
+   "asof": "2026-12-30",
+   "cik": "0000825202",
+   "company": "SPROTT FOCUS TRUST INC.",
+   "counted_trades": 1,
+   "gaps": [
+    "発行済み株数（XBRL）"
+   ],
+   "invalid_trades": [],
+   "level": "",
+   "reasons": [],
+   "ticker": "FUND"
+  },
   "FUSE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002033383",
    "company": "Fusemachines Inc.",
    "counted_trades": 1,
@@ -4560,7 +4621,7 @@
    "ticker": "FUSE"
   },
   "GAIA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001089872",
    "company": "GAIA, INC",
    "counted_trades": 1,
@@ -4573,7 +4634,7 @@
    "ticker": "GAIA"
   },
   "GAIIX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002026098",
    "company": "Gladstone Alternative Income Fund",
    "counted_trades": 2,
@@ -4594,7 +4655,7 @@
    "ticker": "GAIIX"
   },
   "GAM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000040417",
    "company": "GENERAL AMERICAN INVESTORS CO INC",
    "counted_trades": 3,
@@ -4607,7 +4668,7 @@
    "ticker": "GAM"
   },
   "GAME": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001714562",
    "company": "GameSquare Holdings, Inc.",
    "counted_trades": 1,
@@ -4654,7 +4715,7 @@
    "ticker": "GAME"
   },
   "GBDC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001476765",
    "company": "GOLUB CAPITAL BDC, Inc.",
    "counted_trades": 2,
@@ -4699,7 +4760,7 @@
    "ticker": "GCTS"
   },
   "GDTC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001873093",
    "company": "CytoMed Therapeutics Ltd",
    "counted_trades": 1,
@@ -4724,7 +4785,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.8167 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.8167 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     }
@@ -4732,7 +4793,7 @@
    "ticker": "GDTC"
   },
   "GEMI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002055592",
    "company": "Gemini Space Station, Inc.",
    "counted_trades": 1,
@@ -4760,7 +4821,7 @@
    "ticker": "GEMI"
   },
   "GEV": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001996810",
    "company": "GE Vernova Inc.",
    "counted_trades": 1,
@@ -4771,7 +4832,7 @@
    "ticker": "GEV"
   },
   "GEVO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001392380",
    "company": "Gevo, Inc.",
    "counted_trades": 1,
@@ -4782,7 +4843,7 @@
    "ticker": "GEVO"
   },
   "GF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000858706",
    "company": "NEW GERMANY FUND INC",
    "counted_trades": 5,
@@ -4863,7 +4924,7 @@
    "ticker": "GLBS"
   },
   "GLNG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001207179",
    "company": "GOLAR LNG LTD",
    "counted_trades": 2,
@@ -4882,7 +4943,7 @@
    "ticker": "GLNG"
   },
   "GLP": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001323468",
    "company": "GLOBAL PARTNERS LP",
    "counted_trades": 5,
@@ -4908,7 +4969,7 @@
    "ticker": "GLP"
   },
   "GLPI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001575965",
    "company": "Gaming & Leisure Properties, Inc.",
    "counted_trades": 1,
@@ -4934,7 +4995,7 @@
    "ticker": "GLPI"
   },
   "GLSI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001799788",
    "company": "Greenwich LifeSciences, Inc.",
    "counted_trades": 1,
@@ -4960,7 +5021,7 @@
    "ticker": "GLSI"
   },
   "GLXY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001859392",
    "company": "Galaxy Digital Inc.",
    "counted_trades": 2,
@@ -5011,7 +5072,7 @@
    "ticker": "GOLD"
   },
   "GPRE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001309402",
    "company": "Green Plains Inc.",
    "counted_trades": 3,
@@ -5033,7 +5094,7 @@
    "ticker": "GPRK"
   },
   "GRAB": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001855612",
    "company": "Grab Holdings Ltd",
    "counted_trades": 1,
@@ -5046,7 +5107,7 @@
    "ticker": "GRAB"
   },
   "GRCE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001444192",
    "company": "Grace Therapeutics, Inc.",
    "counted_trades": 1,
@@ -5079,7 +5140,7 @@
    "ticker": "GRCE"
   },
   "GRNT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001928446",
    "company": "Granite Ridge Resources, Inc.",
    "counted_trades": 1,
@@ -5219,7 +5280,7 @@
    "ticker": "HMH"
   },
   "HOOD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001783879",
    "company": "Robinhood Markets, Inc.",
    "counted_trades": 2,
@@ -5321,7 +5382,7 @@
    "ticker": "HSHP"
   },
   "HSIC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001000228",
    "company": "HENRY SCHEIN INC",
    "counted_trades": 1,
@@ -5332,7 +5393,7 @@
    "ticker": "HSIC"
   },
   "HTLM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002023153",
    "company": "HomesToLife Ltd",
    "counted_trades": 2,
@@ -5357,7 +5418,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.89 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.89 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -5444,7 +5505,7 @@
    "ticker": "IBIO"
   },
   "IE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001879016",
    "company": "Ivanhoe Electric Inc.",
    "counted_trades": 1,
@@ -5455,7 +5516,7 @@
    "ticker": "IE"
   },
   "IESC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001048268",
    "company": "IES Holdings, Inc.",
    "counted_trades": 3,
@@ -5474,7 +5535,7 @@
    "ticker": "IESC"
   },
   "ILPT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001717307",
    "company": "Industrial Logistics Properties Trust",
    "counted_trades": 1,
@@ -5531,7 +5592,7 @@
    "ticker": "INDI"
   },
   "INFU": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001337013",
    "company": "InfuSystem Holdings, Inc",
    "counted_trades": 1,
@@ -5568,7 +5629,7 @@
    "ticker": "INOD"
   },
   "INR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002029118",
    "company": "INFINITY NATURAL RESOURCES, INC.",
    "counted_trades": 2,
@@ -5615,7 +5676,7 @@
    "ticker": "INTC"
   },
   "INTR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001864163",
    "company": "Inter & Co, Inc.",
    "counted_trades": 1,
@@ -5754,7 +5815,7 @@
    "ticker": "ITT"
   },
   "JBS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001791942",
    "company": "JBS N.V.",
    "counted_trades": 1,
@@ -5782,7 +5843,7 @@
    "ticker": "JBS"
   },
   "JMIA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001756708",
    "company": "Jumia Technologies AG",
    "counted_trades": 1,
@@ -5793,7 +5854,7 @@
    "ticker": "JMIA"
   },
   "JOF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000859796",
    "company": "JAPAN SMALLER CAPITALIZATION FUND INC",
    "counted_trades": 3,
@@ -5814,7 +5875,7 @@
    "ticker": "JOF"
   },
   "JUSH": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001909747",
    "company": "Jushi Holdings Inc.",
    "counted_trades": 3,
@@ -5832,7 +5893,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.246 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.246 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -5898,7 +5959,7 @@
    "ticker": "KDK"
   },
   "KDP": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001418135",
    "company": "Keurig Dr Pepper Inc.",
    "counted_trades": 1,
@@ -5935,7 +5996,7 @@
    "ticker": "KGS"
   },
   "KLXE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001738827",
    "company": "KLX Energy Services Holdings, Inc.",
    "counted_trades": 1,
@@ -5967,7 +6028,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.83 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.83 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -6014,7 +6075,7 @@
    "ticker": "KMI"
   },
   "KNOP": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001564180",
    "company": "KNOT Offshore Partners LP",
    "counted_trades": 1,
@@ -6033,7 +6094,7 @@
    "ticker": "KNOP"
   },
   "KOD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001468748",
    "company": "Kodiak Sciences Inc.",
    "counted_trades": 1,
@@ -6066,7 +6127,7 @@
    "ticker": "KOD"
   },
   "KRT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001758021",
    "company": "Karat Packaging Inc.",
    "counted_trades": 1,
@@ -6096,7 +6157,7 @@
    "ticker": "KTOS"
   },
   "KTTA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001841330",
    "company": "Pasithea Therapeutics Corp.",
    "counted_trades": 1,
@@ -6112,13 +6173,6 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1841330/000121390026092672/ea0302993-8k_pasithea.htm"
     },
     {
-     "code": "d_reverse_split",
-     "date": "2026-12-23",
-     "detail": "8-K 2026-12-23",
-     "label": "直近 12 か月の株式併合",
-     "url": "https://www.sec.gov/Archives/edgar/data/1841330/000121390026132573/ea0316351-8k_pasithea.htm"
-    },
-    {
      "code": "d_going_concern",
      "date": "2026-11-13",
      "detail": "10-Q 2026-11-13",
@@ -6128,7 +6182,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.3976 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.3976 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -6162,10 +6216,10 @@
    "ticker": "KURA"
   },
   "KYMR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001815442",
    "company": "Kymera Therapeutics, Inc.",
-   "counted_trades": 1,
+   "counted_trades": 2,
    "gaps": [],
    "invalid_trades": [],
    "level": "注意",
@@ -6186,8 +6240,8 @@
     },
     {
      "code": "e_pivot",
-     "date": "2026-12-02",
-     "detail": "旧名 Kymera Therapeutics, Inc.（2026-12-02 まで）",
+     "date": "2026-12-30",
+     "detail": "旧名 Kymera Therapeutics, Inc.（2026-12-30 まで）",
      "label": "社名の変更（事業の乗り換え）",
      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1815442&type=&dateb=&owner=include&count=40"
     }
@@ -6208,7 +6262,7 @@
    "ticker": "KYN"
   },
   "LAB": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001162194",
    "company": "TREELINE BIOSCIENCES, INC.",
    "counted_trades": 3,
@@ -6281,7 +6335,7 @@
    "ticker": "LAC"
   },
   "LADR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001577670",
    "company": "Ladder Capital Corp",
    "counted_trades": 1,
@@ -6294,7 +6348,7 @@
    "ticker": "LADR"
   },
   "LAKEX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002130102",
    "company": "Clearlake Private Markets Fund",
    "counted_trades": 1,
@@ -6382,10 +6436,10 @@
    "ticker": "LCTX"
   },
   "LEE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000058361",
    "company": "LEE ENTERPRISES, Inc",
-   "counted_trades": 4,
+   "counted_trades": 5,
    "gaps": [],
    "invalid_trades": [],
    "level": "注意",
@@ -6420,7 +6474,7 @@
    "ticker": "LEGN"
   },
   "LENZ": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001815776",
    "company": "LENZ Therapeutics, Inc.",
    "counted_trades": 3,
@@ -6431,7 +6485,7 @@
    "ticker": "LENZ"
   },
   "LEO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000818972",
    "company": "BNY MELLON STRATEGIC MUNICIPALS, INC.",
    "counted_trades": 7,
@@ -6452,7 +6506,7 @@
    "ticker": "LEO"
   },
   "LFMD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000948320",
    "company": "LifeMD, Inc.",
    "counted_trades": 2,
@@ -6471,14 +6525,22 @@
    "ticker": "LFMD"
   },
   "LIF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001581760",
    "company": "Life360, Inc.",
    "counted_trades": 2,
    "gaps": [],
    "invalid_trades": [],
-   "level": "",
-   "reasons": [],
+   "level": "注意",
+   "reasons": [
+    {
+     "code": "e_pivot",
+     "date": "2026-12-29",
+     "detail": "旧名 Life360, Inc.（2026-12-29 まで）",
+     "label": "社名の変更（事業の乗り換え）",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1581760&type=&dateb=&owner=include&count=40"
+    }
+   ],
    "ticker": "LIF"
   },
   "LILA": {
@@ -6495,7 +6557,7 @@
    "ticker": "LILA"
   },
   "LINC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001286613",
    "company": "LINCOLN EDUCATIONAL SERVICES CORP",
    "counted_trades": 1,
@@ -6506,7 +6568,7 @@
    "ticker": "LINC"
   },
   "LIS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001973276",
    "company": "LIS Technologies Inc",
    "counted_trades": 2,
@@ -6534,7 +6596,7 @@
    "ticker": "LIS"
   },
   "LKFN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000721994",
    "company": "LAKELAND FINANCIAL CORP",
    "counted_trades": 3,
@@ -6564,7 +6626,7 @@
    "ticker": "LKQ"
   },
   "LMND": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001691421",
    "company": "Lemonade, Inc.",
    "counted_trades": 1,
@@ -6575,7 +6637,7 @@
    "ticker": "LMND"
   },
   "LOBO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001932072",
    "company": "LOBO TECHNOLOGIES LTD.",
    "counted_trades": 1,
@@ -6593,7 +6655,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.44 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.44 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -6608,7 +6670,7 @@
    "ticker": "LOBO"
   },
   "LOGC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002064307",
    "company": "ContextLogic Holdings Inc.",
    "counted_trades": 3,
@@ -6616,6 +6678,13 @@
    "invalid_trades": [],
    "level": "注意",
    "reasons": [
+    {
+     "code": "c_offering",
+     "date": "2026-12-30",
+     "detail": "直近180日に 1 件（最新 424B4 2026-12-30）",
+     "label": "募集・転売の目論見書（424B）",
+     "url": "https://www.sec.gov/Archives/edgar/data/2064307/000119312526515375/d184620d424b4.htm"
+    },
     {
      "code": "c_shelf",
      "date": "2026-12-07",
@@ -6634,7 +6703,7 @@
    "ticker": "LOGC"
   },
   "LOOP": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001504678",
    "company": "Loop Industries, Inc.",
    "counted_trades": 1,
@@ -6666,7 +6735,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.203 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.203 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     }
@@ -6722,7 +6791,7 @@
    "ticker": "LRMR"
   },
   "LRN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001157408",
    "company": "Stride, Inc.",
    "counted_trades": 2,
@@ -6750,7 +6819,7 @@
    "ticker": "LSCC"
   },
   "LUMN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000018926",
    "company": "Lumen Technologies, Inc.",
    "counted_trades": 2,
@@ -6776,20 +6845,28 @@
    "ticker": "LUMN"
   },
   "LX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001708259",
    "company": "LexinFintech Holdings Ltd.",
-   "counted_trades": 6,
+   "counted_trades": 7,
    "gaps": [
     "発行済み株数（XBRL に無い）"
    ],
    "invalid_trades": [],
-   "level": "",
-   "reasons": [],
+   "level": "注意",
+   "reasons": [
+    {
+     "code": "d_penny",
+     "date": "",
+     "detail": "0.965 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
+     "label": "株価が 1 ドル未満",
+     "url": ""
+    }
+   ],
    "ticker": "LX"
   },
   "LYCA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001806540",
    "company": "Lycia Therapeutics, Inc.",
    "counted_trades": 1,
@@ -6840,7 +6917,7 @@
    "ticker": "LYEL"
   },
   "MAIA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001878313",
    "company": "MAIA Biotechnology, Inc.",
    "counted_trades": 1,
@@ -6880,7 +6957,7 @@
    "ticker": "MAIA"
   },
   "MCB": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001476034",
    "company": "Metropolitan Bank Holding Corp.",
    "counted_trades": 1,
@@ -6891,7 +6968,7 @@
    "ticker": "MCB"
   },
   "MCHP": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000827054",
    "company": "MICROCHIP TECHNOLOGY INC",
    "counted_trades": 1,
@@ -6902,7 +6979,7 @@
    "ticker": "MCHP"
   },
   "MDAI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001833498",
    "company": "Spectral AI, Inc.",
    "counted_trades": 1,
@@ -6951,6 +7028,25 @@
    ],
    "ticker": "MDGL"
   },
+  "MDXG": {
+   "asof": "2026-12-30",
+   "cik": "0001376339",
+   "company": "MIMEDX GROUP, INC.",
+   "counted_trades": 1,
+   "gaps": [],
+   "invalid_trades": [],
+   "level": "注意",
+   "reasons": [
+    {
+     "code": "c_offering",
+     "date": "2026-09-04",
+     "detail": "直近180日に 1 件（最新 424B3 2026-09-04）",
+     "label": "募集・転売の目論見書（424B）",
+     "url": "https://www.sec.gov/Archives/edgar/data/1376339/000121390026097665/ea0302105-02.htm"
+    }
+   ],
+   "ticker": "MDXG"
+  },
   "MED": {
    "asof": "2026-12-23",
    "cik": "0000910329",
@@ -6963,7 +7059,7 @@
    "ticker": "MED"
   },
   "MELI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001099590",
    "company": "MERCADOLIBRE INC",
    "counted_trades": 1,
@@ -6985,7 +7081,7 @@
    "ticker": "MGM"
   },
   "MGY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001698990",
    "company": "Magnolia Oil & Gas Corp",
    "counted_trades": 1,
@@ -7018,10 +7114,10 @@
    "ticker": "MGY"
   },
   "MITT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001514281",
    "company": "TPG Mortgage Investment Trust, Inc.",
-   "counted_trades": 1,
+   "counted_trades": 2,
    "gaps": [],
    "invalid_trades": [],
    "level": "注意",
@@ -7106,7 +7202,7 @@
    "ticker": "MNTS"
   },
   "MOBI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001489993",
    "company": "Mobia Medical, Inc.",
    "counted_trades": 1,
@@ -7180,7 +7276,7 @@
    "ticker": "MPLT"
   },
   "MTDR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001520006",
    "company": "Matador Resources Co",
    "counted_trades": 4,
@@ -7243,10 +7339,10 @@
    "ticker": "MXCT"
   },
   "MXF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000065433",
    "company": "MEXICO FUND INC",
-   "counted_trades": 13,
+   "counted_trades": 14,
    "gaps": [
     "発行済み株数（XBRL に無い）"
    ],
@@ -7332,7 +7428,7 @@
    "ticker": "NANO"
   },
   "NAT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001000177",
    "company": "NORDIC AMERICAN TANKERS Ltd",
    "counted_trades": 2,
@@ -7354,7 +7450,7 @@
    "ticker": "NATR"
   },
   "NBBK": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001979330",
    "company": "NB Bancorp, Inc.",
    "counted_trades": 1,
@@ -7365,7 +7461,7 @@
    "ticker": "NBBK"
   },
   "NE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001895262",
    "company": "Noble Corp plc",
    "counted_trades": 1,
@@ -7397,7 +7493,7 @@
    "ticker": "NFRX"
   },
   "NKLR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002067627",
    "company": "Terra Innovatum Global N.V.",
    "counted_trades": 1,
@@ -7444,7 +7540,7 @@
    "ticker": "NKLR"
   },
   "NLY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001043219",
    "company": "ANNALY CAPITAL MANAGEMENT INC",
    "counted_trades": 1,
@@ -7455,7 +7551,7 @@
    "ticker": "NLY"
   },
   "NMM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001415921",
    "company": "Navios Maritime Partners L.P.",
    "counted_trades": 4,
@@ -7466,7 +7562,7 @@
    "ticker": "NMM"
   },
   "NNI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001258602",
    "company": "NELNET INC",
    "counted_trades": 2,
@@ -7490,7 +7586,7 @@
    "ticker": "NOMD"
   },
   "NOV": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001021860",
    "company": "NOV Inc.",
    "counted_trades": 1,
@@ -7520,7 +7616,7 @@
    "ticker": "NPCE"
   },
   "NREF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001786248",
    "company": "NexPoint Real Estate Finance, Inc.",
    "counted_trades": 1,
@@ -7626,7 +7722,7 @@
    "ticker": "NSPR"
   },
   "NTB": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001653242",
    "company": "Bank of N.T. Butterfield & Son Ltd",
    "counted_trades": 4,
@@ -7652,7 +7748,7 @@
    "ticker": "NTB"
   },
   "NTHI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001979414",
    "company": "NEONC TECHNOLOGIES HOLDINGS, INC.",
    "counted_trades": 2,
@@ -7699,7 +7795,7 @@
    "ticker": "NTHI"
   },
   "NTRP": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000788611",
    "company": "NextTrip, Inc.",
    "counted_trades": 2,
@@ -7760,7 +7856,7 @@
    "ticker": "NTRP"
   },
   "NTRS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000073124",
    "company": "NORTHERN TRUST CORP",
    "counted_trades": 1,
@@ -7779,7 +7875,7 @@
    "ticker": "NTRS"
   },
   "NTZ": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000900391",
    "company": "NATUZZI S P A",
    "counted_trades": 1,
@@ -7804,7 +7900,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.4112 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.4112 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     }
@@ -7831,7 +7927,7 @@
    "ticker": "NVT"
   },
   "NWFL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001013272",
    "company": "NORWOOD FINANCIAL CORP",
    "counted_trades": 1,
@@ -7842,7 +7938,7 @@
    "ticker": "NWFL"
   },
   "NXGL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001468929",
    "company": "NEXGEL, INC.",
    "counted_trades": 1,
@@ -7903,7 +7999,7 @@
    "ticker": "NXGL"
   },
   "NXRT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001620393",
    "company": "NexPoint Residential Trust, Inc.",
    "counted_trades": 1,
@@ -7959,7 +8055,7 @@
    "ticker": "OBK"
   },
   "OFIX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000884624",
    "company": "Orthofix Medical Inc.",
    "counted_trades": 1,
@@ -7981,7 +8077,7 @@
    "ticker": "OFRM"
   },
   "OIG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002124472",
    "company": "Orion180 Insurance Group Inc.",
    "counted_trades": 1,
@@ -8009,7 +8105,7 @@
    "ticker": "OIG"
   },
   "ONEW": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001772921",
    "company": "OneWater Marine Inc.",
    "counted_trades": 1,
@@ -8041,7 +8137,7 @@
    "ticker": "OPAL"
   },
   "OPEN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001801169",
    "company": "Opendoor Technologies Inc.",
    "counted_trades": 1,
@@ -8059,7 +8155,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.884 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.884 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -8074,7 +8170,7 @@
    "ticker": "OPEN"
   },
   "OPTU": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001702780",
    "company": "Optimum Communications, Inc.",
    "counted_trades": 1,
@@ -8099,7 +8195,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.5 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.5 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -8114,7 +8210,7 @@
    "ticker": "OPTU"
   },
   "ORBS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001892492",
    "company": "Eightco Holdings Inc.",
    "counted_trades": 1,
@@ -8146,7 +8242,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.5676 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.5676 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -8161,7 +8257,7 @@
    "ticker": "ORBS"
   },
   "OTF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001747777",
    "company": "Blue Owl Technology Finance Corp.",
    "counted_trades": 1,
@@ -8172,7 +8268,7 @@
    "ticker": "OTF"
   },
   "OXM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000075288",
    "company": "OXFORD INDUSTRIES INC",
    "counted_trades": 1,
@@ -8183,7 +8279,7 @@
    "ticker": "OXM"
   },
   "PACK": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001712463",
    "company": "Ranpak Holdings Corp.",
    "counted_trades": 1,
@@ -8205,7 +8301,7 @@
    "ticker": "PAL"
   },
   "PAM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001469395",
    "company": "Pampa Energy Inc.",
    "counted_trades": 1,
@@ -8234,8 +8330,69 @@
    ],
    "ticker": "PATK"
   },
+  "PAVM": {
+   "asof": "2026-12-30",
+   "cik": "0001624326",
+   "company": "PAVmed Inc.",
+   "counted_trades": 1,
+   "gaps": [],
+   "invalid_trades": [],
+   "level": "買わない",
+   "reasons": [
+    {
+     "code": "c_toxic_convert",
+     "date": "2026-11-16",
+     "detail": "直近180日の書類 2 件（最新 10-Q 2026-11-16）",
+     "label": "転換社債・転換手形",
+     "url": "https://www.sec.gov/Archives/edgar/data/1624326/000143774926037174/pavm20260930_10q.htm"
+    },
+    {
+     "code": "c_atm",
+     "date": "2026-09-10",
+     "detail": "直近180日の書類 2 件（最新 424B5 2026-09-10）",
+     "label": "ATM（市場で随時売る増資）",
+     "url": "https://www.sec.gov/Archives/edgar/data/1624326/000149315226042020/form424b5.htm"
+    },
+    {
+     "code": "d_reverse_split",
+     "date": "2026-03-27",
+     "detail": "株数 16,787,173→6,383,089",
+     "label": "直近 12 か月の株式併合",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1624326&type=8-K&dateb=&owner=include&count=40"
+    },
+    {
+     "code": "d_going_concern",
+     "date": "2026-11-16",
+     "detail": "10-Q 2026-11-16",
+     "label": "継続企業の注記（going concern）",
+     "url": "https://www.sec.gov/Archives/edgar/data/1624326/000143774926037174/pavm20260930_10q.htm"
+    },
+    {
+     "code": "d_penny",
+     "date": "",
+     "detail": "0.99 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
+     "label": "株価が 1 ドル未満",
+     "url": ""
+    },
+    {
+     "code": "c_offering",
+     "date": "2026-09-10",
+     "detail": "直近180日に 1 件（最新 424B5 2026-09-10）",
+     "label": "募集・転売の目論見書（424B）",
+     "url": "https://www.sec.gov/Archives/edgar/data/1624326/000149315226042020/form424b5.htm"
+    },
+    {
+     "code": "a_entity",
+     "date": "",
+     "detail": "数えた買いはすべて法人・ファンド",
+     "label": "買い手は法人・ファンド（個人の役員・取締役ではない）",
+     "url": ""
+    }
+   ],
+   "ticker": "PAVM"
+  },
   "PCQ": {
-   "asof": "2026-12-16",
+   "asof": "2026-12-30",
    "cik": "0001140411",
    "company": "PIMCO CALIFORNIA MUNICIPAL INCOME FUND",
    "counted_trades": 1,
@@ -8325,7 +8482,7 @@
    "ticker": "PEPG"
   },
   "PFLT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001504619",
    "company": "PennantPark Floating Rate Capital Ltd.",
    "counted_trades": 3,
@@ -8344,7 +8501,7 @@
    "ticker": "PFLT"
   },
   "PFX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001490349",
    "company": "PhenixFIN Corp",
    "counted_trades": 1,
@@ -8384,7 +8541,7 @@
    "ticker": "PICS"
   },
   "PINE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001786117",
    "company": "Alpine Income Property Trust, Inc.",
    "counted_trades": 1,
@@ -8424,7 +8581,7 @@
    "ticker": "PINE"
   },
   "PLBY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001803914",
    "company": "Playboy, Inc.",
    "counted_trades": 3,
@@ -8503,7 +8660,7 @@
    "ticker": "PLTR"
   },
   "PLUG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001093691",
    "company": "PLUG POWER INC",
    "counted_trades": 1,
@@ -8529,10 +8686,10 @@
    "ticker": "PLUG"
   },
   "PML": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001170299",
    "company": "PIMCO MUNICIPAL INCOME FUND II",
-   "counted_trades": 1,
+   "counted_trades": 2,
    "gaps": [
     "発行済み株数（XBRL に無い）"
    ],
@@ -8542,7 +8699,7 @@
    "ticker": "PML"
   },
   "PMPEX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001815609",
    "company": "Primark Meketa Private Equity Investments Fund",
    "counted_trades": 1,
@@ -8563,7 +8720,7 @@
    "ticker": "PMPEX"
   },
   "PNNT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001383414",
    "company": "PENNANTPARK INVESTMENT CORP",
    "counted_trades": 5,
@@ -8627,7 +8784,7 @@
    "ticker": "PRE"
   },
   "PRLD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001678660",
    "company": "Prelude Therapeutics Inc",
    "counted_trades": 1,
@@ -8653,7 +8810,7 @@
    "ticker": "PRLD"
   },
   "PROK": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001850270",
    "company": "PROKIDNEY CORP.",
    "counted_trades": 2,
@@ -8695,7 +8852,7 @@
    "ticker": "PROK"
   },
   "PRPO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001043961",
    "company": "Precipio, Inc.",
    "counted_trades": 2,
@@ -8714,10 +8871,10 @@
    "ticker": "PRPO"
   },
   "PRTA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001559053",
    "company": "PROTHENA CORP PUBLIC LTD CO",
-   "counted_trades": 3,
+   "counted_trades": 4,
    "gaps": [],
    "invalid_trades": [],
    "level": "",
@@ -8744,7 +8901,7 @@
    "ticker": "PSEC"
   },
   "PSUS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002002660",
    "company": "Pershing Square USA, Ltd.",
    "counted_trades": 1,
@@ -8757,7 +8914,7 @@
    "ticker": "PSUS"
   },
   "PYXS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001782223",
    "company": "Pyxis Oncology, Inc.",
    "counted_trades": 2,
@@ -8790,7 +8947,7 @@
    "ticker": "PYXS"
   },
   "PYYX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000939930",
    "company": "PYXUS INTERNATIONAL, INC.",
    "counted_trades": 2,
@@ -8809,7 +8966,7 @@
    "ticker": "PYYX"
   },
   "QCRH": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000906465",
    "company": "QCR HOLDINGS INC",
    "counted_trades": 1,
@@ -8820,7 +8977,7 @@
    "ticker": "QCRH"
   },
   "QSI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001816431",
    "company": "Quantum-Si Inc",
    "counted_trades": 1,
@@ -8840,7 +8997,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.982 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.982 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     }
@@ -8848,7 +9005,7 @@
    "ticker": "QSI"
   },
   "QTRX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001503274",
    "company": "Quanterix Corp",
    "counted_trades": 1,
@@ -8878,7 +9035,7 @@
    "ticker": "RAIL"
   },
   "RAKR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001872292",
    "company": "Rainmaker Worldwide Inc.",
    "counted_trades": 1,
@@ -8901,16 +9058,9 @@
      "url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057698/form10-q.htm"
     },
     {
-     "code": "d_going_concern",
-     "date": "2026-12-21",
-     "detail": "10-Q 2026-12-21",
-     "label": "継続企業の注記（going concern）",
-     "url": "https://www.sec.gov/Archives/edgar/data/1872292/000149315226057698/form10-q.htm"
-    },
-    {
      "code": "d_penny",
      "date": "",
-     "detail": "0.005 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.005 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -8925,7 +9075,7 @@
    "ticker": "RAKR"
   },
   "RAVE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000718332",
    "company": "RAVE RESTAURANT GROUP, INC.",
    "counted_trades": 1,
@@ -8936,7 +9086,7 @@
    "ticker": "RAVE"
   },
   "RBCAA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000921557",
    "company": "REPUBLIC BANCORP INC /KY/",
    "counted_trades": 1,
@@ -8949,7 +9099,7 @@
    "ticker": "RBCAA"
   },
   "RCT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002027360",
    "company": "RedCloud Holdings plc",
    "counted_trades": 1,
@@ -8996,7 +9146,7 @@
    "ticker": "RCT"
   },
   "REI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001384195",
    "company": "RING ENERGY, INC.",
    "counted_trades": 2,
@@ -9007,7 +9157,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.9993 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.9993 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     }
@@ -9015,7 +9165,7 @@
    "ticker": "REI"
   },
   "RELY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001782170",
    "company": "Remitly Global, Inc.",
    "counted_trades": 1,
@@ -9026,7 +9176,7 @@
    "ticker": "RELY"
   },
   "RIG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001451505",
    "company": "Transocean Ltd.",
    "counted_trades": 1,
@@ -9197,7 +9347,7 @@
    "ticker": "SAFTX"
   },
   "SAGT": {
-   "asof": "2026-12-18",
+   "asof": "2026-12-30",
    "cik": "0002029138",
    "company": "SAGTEC GLOBAL Ltd",
    "counted_trades": 1,
@@ -9216,7 +9366,7 @@
    "ticker": "SAGT"
   },
   "SAMG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001549966",
    "company": "Silvercrest Asset Management Group Inc.",
    "counted_trades": 2,
@@ -9261,7 +9411,7 @@
    "ticker": "SBGI"
   },
   "SCM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001551901",
    "company": "Stellus Capital Investment Corp",
    "counted_trades": 1,
@@ -9298,6 +9448,19 @@
    ],
    "ticker": "SCOR"
   },
+  "SDHY": {
+   "asof": "2026-12-30",
+   "cik": "0001554697",
+   "company": "PGIM Global High Yield Fund, Inc.",
+   "counted_trades": 1,
+   "gaps": [
+    "発行済み株数（XBRL）"
+   ],
+   "invalid_trades": [],
+   "level": "",
+   "reasons": [],
+   "ticker": "SDHY"
+  },
   "SEI": {
    "asof": "2026-12-18",
    "cik": "0001697500",
@@ -9331,7 +9494,7 @@
    "ticker": "SENS"
   },
   "SEVN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001452477",
    "company": "Seven Hills Realty Trust",
    "counted_trades": 1,
@@ -9342,7 +9505,7 @@
    "ticker": "SEVN"
   },
   "SF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000720672",
    "company": "STIFEL FINANCIAL CORP",
    "counted_trades": 1,
@@ -9361,7 +9524,7 @@
    "ticker": "SF"
   },
   "SFUNY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001294404",
    "company": "Fang Holdings Ltd",
    "counted_trades": 1,
@@ -9374,7 +9537,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.615 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.615 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     }
@@ -9382,7 +9545,7 @@
    "ticker": "SFUNY"
   },
   "SHMD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001987240",
    "company": "SCHMID Group N.V.",
    "counted_trades": 1,
@@ -9429,7 +9592,7 @@
    "ticker": "SHMD"
   },
   "SIF": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000090168",
    "company": "SIFCO INDUSTRIES INC",
    "counted_trades": 1,
@@ -9486,10 +9649,10 @@
    "ticker": "SITE"
   },
   "SJT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000319655",
    "company": "SAN JUAN BASIN ROYALTY TRUST",
-   "counted_trades": 3,
+   "counted_trades": 4,
    "gaps": [
     "発行済み株数（XBRL）"
    ],
@@ -9507,7 +9670,7 @@
    "ticker": "SJT"
   },
   "SKYD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002041610",
    "company": "Skydance Corp",
    "counted_trades": 4,
@@ -9587,7 +9750,7 @@
    "ticker": "SLQT"
   },
   "SLRC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001418076",
    "company": "SLR Investment Corp.",
    "counted_trades": 1,
@@ -9780,7 +9943,7 @@
    "ticker": "SPCB"
   },
   "SPE": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000897802",
    "company": "SPECIAL OPPORTUNITIES FUND, INC.",
    "counted_trades": 1,
@@ -9793,7 +9956,7 @@
    "ticker": "SPE"
   },
   "SPTX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002042347",
    "company": "Seaport Therapeutics, Inc.",
    "counted_trades": 3,
@@ -9834,7 +9997,7 @@
    "ticker": "SRTS"
   },
   "SSB": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000764038",
    "company": "SouthState Bank Corp",
    "counted_trades": 1,
@@ -9939,6 +10102,17 @@
    ],
    "ticker": "STLN"
   },
+  "STRL": {
+   "asof": "2026-12-30",
+   "cik": "0000874238",
+   "company": "STERLING INFRASTRUCTURE, INC.",
+   "counted_trades": 1,
+   "gaps": [],
+   "invalid_trades": [],
+   "level": "",
+   "reasons": [],
+   "ticker": "STRL"
+  },
   "STUB": {
    "asof": "2026-12-17",
    "cik": "0001337634",
@@ -10010,7 +10184,7 @@
    "ticker": "SUNS"
   },
   "SUPA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001621672",
    "company": "Superplanet, Inc.",
    "counted_trades": 1,
@@ -10085,7 +10259,7 @@
    "ticker": "SUPA"
   },
   "SVC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000945394",
    "company": "Service Properties Trust",
    "counted_trades": 1,
@@ -10111,7 +10285,7 @@
    "ticker": "SVC"
   },
   "SYM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001837240",
    "company": "Symbotic Inc.",
    "counted_trades": 1,
@@ -10124,7 +10298,7 @@
    "ticker": "SYM"
   },
   "TCPC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001370755",
    "company": "BlackRock TCP Capital Corp.",
    "counted_trades": 4,
@@ -10143,10 +10317,10 @@
    "ticker": "TCPC"
   },
   "TEAM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001650372",
    "company": "Atlassian Corp",
-   "counted_trades": 20,
+   "counted_trades": 22,
    "gaps": [
     "発行済み株数（XBRL に無い）"
    ],
@@ -10156,7 +10330,7 @@
    "ticker": "TEAM"
   },
   "TEN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001166663",
    "company": "TSAKOS ENERGY NAVIGATION LTD",
    "counted_trades": 3,
@@ -10175,7 +10349,7 @@
    "ticker": "TEN"
   },
   "TEX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000097216",
    "company": "TEREX CORP",
    "counted_trades": 1,
@@ -10186,7 +10360,7 @@
    "ticker": "TEX"
   },
   "TFIN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001539638",
    "company": "Triumph Financial, Inc.",
    "counted_trades": 2,
@@ -10197,7 +10371,7 @@
    "ticker": "TFIN"
   },
   "TFSL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001381668",
    "company": "TFS Financial CORP",
    "counted_trades": 1,
@@ -10208,7 +10382,7 @@
    "ticker": "TFSL"
   },
   "TG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000850429",
    "company": "TREDEGAR CORP",
    "counted_trades": 1,
@@ -10238,7 +10412,7 @@
    "ticker": "TH"
   },
   "TISI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000318833",
    "company": "TEAM INC",
    "counted_trades": 2,
@@ -10268,7 +10442,7 @@
    "ticker": "TJX"
   },
   "TLSI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001826667",
    "company": "TriSalus Life Sciences, Inc.",
    "counted_trades": 1,
@@ -10287,7 +10461,7 @@
    "ticker": "TLSI"
   },
   "TMC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001798562",
    "company": "TMC the metals Co Inc.",
    "counted_trades": 2,
@@ -10298,7 +10472,7 @@
    "ticker": "TMC"
   },
   "TMCR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002087398",
    "company": "Metals Royalty Co Inc.",
    "counted_trades": 1,
@@ -10331,7 +10505,7 @@
    "ticker": "TMCR"
   },
   "TMS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002048951",
    "company": "Teamshares Inc",
    "counted_trades": 4,
@@ -10362,10 +10536,10 @@
     },
     {
      "code": "c_shelf",
-     "date": "2026-07-29",
-     "detail": "直近180日に 1 件（最新 S-1 2026-07-29）",
+     "date": "2026-12-29",
+     "detail": "直近180日に 2 件（最新 S-1 2026-12-29）",
      "label": "登録届出（S-1・S-3・F-1・F-3）",
-     "url": "https://www.sec.gov/Archives/edgar/data/2048951/000119312526324170/d58823ds1.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2048951/000119312526511076/d113176ds1.htm"
     },
     {
      "code": "e_pivot",
@@ -10378,7 +10552,7 @@
    "ticker": "TMS"
   },
   "TPST": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001544227",
    "company": "Tempest Therapeutics, Inc.",
    "counted_trades": 1,
@@ -10410,7 +10584,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.2715 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.2715 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -10450,7 +10624,7 @@
    "ticker": "TRAD"
   },
   "TRMD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001655891",
    "company": "TORM plc",
    "counted_trades": 1,
@@ -10476,7 +10650,7 @@
    "ticker": "TRMD"
   },
   "TROX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001530804",
    "company": "Tronox Holdings plc",
    "counted_trades": 1,
@@ -10498,7 +10672,7 @@
    "ticker": "TRTX"
   },
   "TSM": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001046179",
    "company": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
    "counted_trades": 1,
@@ -10509,7 +10683,7 @@
    "ticker": "TSM"
   },
   "TSSI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001320760",
    "company": "TSS, Inc.",
    "counted_trades": 1,
@@ -10531,7 +10705,7 @@
    "ticker": "TTMI"
   },
   "TXO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001559432",
    "company": "TXO Partners, L.P.",
    "counted_trades": 2,
@@ -10542,7 +10716,7 @@
    "ticker": "TXO"
   },
   "UA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001336917",
    "company": "Under Armour, Inc.",
    "counted_trades": 1,
@@ -10555,7 +10729,7 @@
    "ticker": "UA"
   },
   "UEC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001334933",
    "company": "URANIUM ENERGY CORP",
    "counted_trades": 2,
@@ -10577,7 +10751,7 @@
    "ticker": "UFCS"
   },
   "UMAC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001956955",
    "company": "Unusual Machines, Inc.",
    "counted_trades": 1,
@@ -10628,7 +10802,7 @@
    "ticker": "UPBD"
   },
   "UPST": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001647639",
    "company": "Upstart Holdings, Inc.",
    "counted_trades": 1,
@@ -10669,7 +10843,7 @@
    "ticker": "URI"
   },
   "URSB": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002084261",
    "company": "URSB Bancorp, Inc.",
    "counted_trades": 1,
@@ -10680,7 +10854,7 @@
    "ticker": "URSB"
   },
   "USAC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001522727",
    "company": "USA Compression Partners, LP",
    "counted_trades": 1,
@@ -10699,7 +10873,7 @@
    "ticker": "USAC"
   },
   "USAR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001970622",
    "company": "USA Rare Earth, Inc.",
    "counted_trades": 1,
@@ -10787,18 +10961,26 @@
    "ticker": "UTG"
   },
   "UTI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001261654",
    "company": "UNIVERSAL TECHNICAL INSTITUTE INC",
    "counted_trades": 3,
    "gaps": [],
    "invalid_trades": [],
-   "level": "",
-   "reasons": [],
+   "level": "注意",
+   "reasons": [
+    {
+     "code": "e_pivot",
+     "date": "2026-12-29",
+     "detail": "旧名 UNIVERSAL TECHNICAL INSTITUTE INC（2026-12-29 まで）",
+     "label": "社名の変更（事業の乗り換え）",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1261654&type=&dateb=&owner=include&count=40"
+    }
+   ],
    "ticker": "UTI"
   },
   "UVV": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000102037",
    "company": "UNIVERSAL CORP /VA/",
    "counted_trades": 2,
@@ -10809,7 +10991,7 @@
    "ticker": "UVV"
   },
   "UWMC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001783398",
    "company": "UWM Holdings Corp",
    "counted_trades": 1,
@@ -10817,13 +10999,6 @@
    "invalid_trades": [],
    "level": "注意",
    "reasons": [
-    {
-     "code": "d_delisting",
-     "date": "2025-12-29",
-     "detail": "直近12か月に 1 件（最新 2025-12-29）",
-     "label": "上場基準の不足の通知（8-K Item 3.01）",
-     "url": "https://www.sec.gov/Archives/edgar/data/1783398/000178339825000070/xbrl-20251219.htm"
-    },
     {
      "code": "d_reverse_split",
      "date": "2026-11-17",
@@ -10849,7 +11024,7 @@
    "ticker": "UWMC"
   },
   "VANI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001266806",
    "company": "Vivani Medical, Inc.",
    "counted_trades": 5,
@@ -10882,7 +11057,7 @@
    "ticker": "VANI"
   },
   "VDTA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002033264",
    "company": "Vertical Data Inc.",
    "counted_trades": 1,
@@ -10891,18 +11066,18 @@
    "level": "注意",
    "reasons": [
     {
+     "code": "d_late_filing",
+     "date": "2026-12-29",
+     "detail": "直近12か月に 1 件（最新 NT 10-K 2026-12-29）",
+     "label": "決算書類の提出の延期届（NT 10-K・NT 10-Q）",
+     "url": "https://www.sec.gov/Archives/edgar/data/2033264/000149315226058607/formnt10-k.htm"
+    },
+    {
      "code": "c_atm",
      "date": "2026-11-05",
      "detail": "直近180日の書類 1 件（最新 8-K 2026-11-05）",
      "label": "ATM（市場で随時売る増資）",
      "url": "https://www.sec.gov/Archives/edgar/data/2033264/000149315226050250/form8-k.htm"
-    },
-    {
-     "code": "d_reverse_split",
-     "date": "2025-12-29",
-     "detail": "株数 41,193,052→9,440,362",
-     "label": "直近 12 か月の株式併合",
-     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=2033264&type=8-K&dateb=&owner=include&count=40"
     },
     {
      "code": "c_shelf",
@@ -10967,7 +11142,7 @@
    "ticker": "VIVO"
   },
   "VOGX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001903784",
    "company": "Vogenx, Inc.",
    "counted_trades": 1,
@@ -11013,21 +11188,56 @@
    ],
    "ticker": "VOGX"
   },
+  "VRNO": {
+   "asof": "2026-12-30",
+   "cik": "0001848416",
+   "company": "Verano Holdings Corp.",
+   "counted_trades": 1,
+   "gaps": [],
+   "invalid_trades": [],
+   "level": "注意",
+   "reasons": [
+    {
+     "code": "d_reverse_split",
+     "date": "2026-08-05",
+     "detail": "株数 364,381,806→73,217,970",
+     "label": "直近 12 か月の株式併合",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1848416&type=8-K&dateb=&owner=include&count=40"
+    },
+    {
+     "code": "c_shelf",
+     "date": "2026-07-08",
+     "detail": "直近180日に 1 件（最新 S-3 2026-07-08）",
+     "label": "登録届出（S-1・S-3・F-1・F-3）",
+     "url": "https://www.sec.gov/Archives/edgar/data/1848416/000149315226032531/ex107.htm"
+    }
+   ],
+   "ticker": "VRNO"
+  },
   "VRTS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000883237",
    "company": "VIRTUS INVESTMENT PARTNERS, INC.",
    "counted_trades": 1,
-   "gaps": [
-    "全文検索（拘束力の無い基本合意・条件の合意が多い）"
-   ],
+   "gaps": [],
    "invalid_trades": [],
    "level": "",
    "reasons": [],
    "ticker": "VRTS"
   },
+  "VTS": {
+   "asof": "2026-12-30",
+   "cik": "0001944558",
+   "company": "Vitesse Energy, Inc.",
+   "counted_trades": 1,
+   "gaps": [],
+   "invalid_trades": [],
+   "level": "",
+   "reasons": [],
+   "ticker": "VTS"
+  },
   "VTVT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001641489",
    "company": "vTv Therapeutics Inc.",
    "counted_trades": 1,
@@ -11040,7 +11250,7 @@
    "ticker": "VTVT"
   },
   "VYLR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002128626",
    "company": "Vylor Inc.",
    "counted_trades": 1,
@@ -11066,7 +11276,7 @@
    "ticker": "VYLR"
   },
   "WAL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001212545",
    "company": "WESTERN ALLIANCE BANCORPORATION",
    "counted_trades": 1,
@@ -11107,7 +11317,7 @@
    "ticker": "WD"
   },
   "WHD": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001699136",
    "company": "Cactus, Inc.",
    "counted_trades": 1,
@@ -11120,7 +11330,7 @@
    "ticker": "WHD"
   },
   "WKHS": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001425287",
    "company": "Workhorse Group Inc.",
    "counted_trades": 2,
@@ -11232,7 +11442,7 @@
    "ticker": "WWB"
   },
   "WY": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0000106535",
    "company": "WEYERHAEUSER CO",
    "counted_trades": 1,
@@ -11251,7 +11461,7 @@
    "ticker": "WY"
   },
   "XBIT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001626878",
    "company": "XBiotech Inc.",
    "counted_trades": 1,
@@ -11262,7 +11472,7 @@
    "ticker": "XBIT"
   },
   "XBP": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001839530",
    "company": "XBP Global Holdings, Inc.",
    "counted_trades": 2,
@@ -11389,7 +11599,7 @@
    "ticker": "XGPU"
   },
   "XIVYX": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001976685",
    "company": "Institutional Investment Strategy Fund",
    "counted_trades": 1,
@@ -11410,7 +11620,7 @@
    "ticker": "XIVYX"
   },
   "XPRO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0002126198",
    "company": "Expro Ltd",
    "counted_trades": 2,
@@ -11429,7 +11639,7 @@
    "ticker": "XPRO"
   },
   "XRN": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001533615",
    "company": "Chiron Real Estate Inc.",
    "counted_trades": 2,
@@ -11454,8 +11664,64 @@
    ],
    "ticker": "XRN"
   },
+  "XRPN": {
+   "asof": "2026-12-30",
+   "cik": "0002092592",
+   "company": "Evernorth Holdings Inc.",
+   "counted_trades": 1,
+   "gaps": [
+    "発行済み株数（XBRL に無い）"
+   ],
+   "invalid_trades": [],
+   "level": "買わない",
+   "reasons": [
+    {
+     "code": "d_delisting",
+     "date": "2026-10-09",
+     "detail": "直近12か月に 1 件（最新 2026-10-09）",
+     "label": "上場基準の不足の通知（8-K Item 3.01）",
+     "url": "https://www.sec.gov/Archives/edgar/data/2092592/000119312526419146/d24481d8k.htm"
+    },
+    {
+     "code": "c_atm",
+     "date": "2026-10-23",
+     "detail": "直近180日の書類 1 件（最新 8-K 2026-10-23）",
+     "label": "ATM（市場で随時売る増資）",
+     "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026067061/evernorth-elocx8xk.htm"
+    },
+    {
+     "code": "d_reverse_split",
+     "date": "2026-10-09",
+     "detail": "8-K 2026-10-09",
+     "label": "直近 12 か月の株式併合",
+     "url": "https://www.sec.gov/Archives/edgar/data/2092592/000119312526419146/d24481dex1013.htm"
+    },
+    {
+     "code": "c_offering",
+     "date": "2026-12-21",
+     "detail": "直近180日に 15 件（最新 424B3 2026-12-21）",
+     "label": "募集・転売の目論見書（424B）",
+     "url": "https://www.sec.gov/Archives/edgar/data/2092592/000095010326019598/dp258911_424b3-9620.htm"
+    },
+    {
+     "code": "c_shelf",
+     "date": "2026-10-30",
+     "detail": "直近180日に 2 件（最新 S-1 2026-10-30）",
+     "label": "登録届出（S-1・S-3・F-1・F-3）",
+     "url": "https://www.sec.gov/Archives/edgar/data/2092592/000162828026068609/xrpn-20261030.htm"
+    },
+    {
+     "code": "a_entity",
+     "date": "",
+     "detail": "数えた買いはすべて法人・ファンド",
+     "label": "買い手は法人・ファンド（個人の役員・取締役ではない）",
+     "url": ""
+    }
+   ],
+   "ticker": "XRPN"
+  },
   "XZO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001873951",
    "company": "Exzeo Group, Inc.",
    "counted_trades": 3,
@@ -11466,10 +11732,10 @@
    "ticker": "XZO"
   },
   "YSG": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001819580",
    "company": "Yatsen Holding Ltd",
-   "counted_trades": 9,
+   "counted_trades": 10,
    "gaps": [
     "発行済み株数（XBRL に無い）"
    ],
@@ -11479,7 +11745,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.1252 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.1363 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     }
@@ -11487,7 +11753,7 @@
    "ticker": "YSG"
   },
   "YUMC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001673358",
    "company": "Yum China Holdings, Inc.",
    "counted_trades": 1,
@@ -11498,7 +11764,7 @@
    "ticker": "YUMC"
   },
   "ZVIA": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-30",
    "cik": "0001854139",
    "company": "Zevia PBC",
    "counted_trades": 1,
@@ -11532,7 +11798,7 @@
     {
      "code": "d_penny",
      "date": "",
-     "detail": "0.79 ドル（直近の Form 4 の取引価格 2026-12-28 まで）",
+     "detail": "0.79 ドル（直近の Form 4 の取引価格 2026-12-30 まで）",
      "label": "株価が 1 ドル未満",
      "url": ""
     },
@@ -11639,6 +11905,9 @@
    "_checked"
   ],
   "0000874015-26-000273": [
+   "_checked"
+  ],
+  "0000874238-26-000130": [
    "_checked"
   ],
   "0000885550-26-000203": [
@@ -12325,6 +12594,9 @@
   "0001045463-26-000031": [
    "_checked"
   ],
+  "0001045463-26-000033": [
+   "_checked"
+  ],
   "0001046179-26-000734": [
    "_checked"
   ],
@@ -12652,6 +12924,12 @@
   "0001104659-26-141053": [
    "_checked"
   ],
+  "0001104659-26-141426": [
+   "_checked"
+  ],
+  "0001104659-26-141698": [
+   "_checked"
+  ],
   "0001106232-26-000012": [
    "_checked"
   ],
@@ -12701,6 +12979,9 @@
    "_checked"
   ],
   "0001140361-26-049487": [
+   "_checked"
+  ],
+  "0001140361-26-049789": [
    "_checked"
   ],
   "0001165970-26-000008": [
@@ -13494,6 +13775,21 @@
   "0001193125-26-511001": [
    "_checked"
   ],
+  "0001193125-26-513915": [
+   "_checked"
+  ],
+  "0001193125-26-515352": [
+   "_checked"
+  ],
+  "0001193125-26-515397": [
+   "_checked"
+  ],
+  "0001193125-26-515534": [
+   "_checked"
+  ],
+  "0001193125-26-515606": [
+   "_checked"
+  ],
   "0001193805-26-001456": [
    "_checked"
   ],
@@ -13650,6 +13946,9 @@
   "0001213900-26-132562": [
    "_checked"
   ],
+  "0001213900-26-133349": [
+   "_checked"
+  ],
   "0001214659-26-004574": [
    "_checked"
   ],
@@ -13723,6 +14022,9 @@
    "_checked"
   ],
   "0001231919-26-001588": [
+   "_checked"
+  ],
+  "0001231919-26-001797": [
    "_checked"
   ],
   "0001232377-26-000016": [
@@ -13908,6 +14210,9 @@
   "0001373604-26-000095": [
    "_checked"
   ],
+  "0001376339-26-000101": [
+   "_checked"
+  ],
   "0001378404-26-000005": [
    "_checked"
   ],
@@ -13966,6 +14271,12 @@
    "_checked"
   ],
   "0001398344-26-022295": [
+   "_checked"
+  ],
+  "0001398344-26-022410": [
+   "_checked"
+  ],
+  "0001400706-26-000013": [
    "_checked"
   ],
   "0001405444-26-000008": [
@@ -14727,6 +15038,9 @@
   "0001493152-26-058530": [
    "_checked"
   ],
+  "0001493152-26-058850": [
+   "_checked"
+  ],
   "0001494695-26-000022": [
    "_checked"
   ],
@@ -15306,6 +15620,9 @@
   "0001510281-26-000572": [
    "_checked"
   ],
+  "0001510281-26-000575": [
+   "_checked"
+  ],
   "0001513030-26-000006": [
    "_checked"
   ],
@@ -15378,7 +15695,13 @@
   "0001581760-26-000219": [
    "_checked"
   ],
+  "0001596063-26-000011": [
+   "_checked"
+  ],
   "0001598424-26-000011": [
+   "_checked"
+  ],
+  "0001601702-26-000001": [
    "_checked"
   ],
   "0001601805-26-000009": [
@@ -15744,6 +16067,15 @@
   "0001628280-26-081327": [
    "_checked"
   ],
+  "0001628280-26-081421": [
+   "_checked"
+  ],
+  "0001628280-26-081463": [
+   "_checked"
+  ],
+  "0001628280-26-081470": [
+   "_checked"
+  ],
   "0001628873-26-000046": [
    "_checked"
   ],
@@ -15793,6 +16125,12 @@
    "_checked"
   ],
   "0001651747-26-000003": [
+   "_checked"
+  ],
+  "0001651747-26-000005": [
+   "_checked"
+  ],
+  "0001651747-26-000007": [
    "_checked"
   ],
   "0001653242-26-000144": [
@@ -15916,6 +16254,12 @@
    "_checked"
   ],
   "0001666120-26-000063": [
+   "_checked"
+  ],
+  "0001666120-26-000064": [
+   "_checked"
+  ],
+  "0001666120-26-000065": [
    "_checked"
   ],
   "0001672688-26-000160": [
@@ -16313,6 +16657,9 @@
   "0002000660-26-000006": [
    "_checked"
   ],
+  "0002011620-26-000008": [
+   "_checked"
+  ],
   "0002014737-26-000007": [
    "_checked"
   ],
@@ -16362,6 +16709,9 @@
    "_checked"
   ],
   "0002029118-26-000138": [
+   "_checked"
+  ],
+  "0002029760-26-000012": [
    "_checked"
   ],
   "0002033484-26-000001": [
