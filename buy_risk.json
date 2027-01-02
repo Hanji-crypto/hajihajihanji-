@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-31",
- "generated_utc": "2027-01-01T04:40Z",
+ "generated_utc": "2027-01-02T04:38Z",
  "rules": {
   "hard": [
    "c_equity_line",
@@ -1161,7 +1161,7 @@
      "date": "2026-10-26",
      "detail": "直近180日に 2 件（最新 S-1/A 2026-10-26）",
      "label": "登録届出（S-1・S-3・F-1・F-3）",
-     "url": "https://www.sec.gov/Archives/edgar/data/2044950/000162828026067119/bambusas1a-exfilingfees.htm"
+     "url": "https://www.sec.gov/Archives/edgar/data/2044950/000162828026067119/bambusa-sx1a1.htm"
     }
    ],
    "ticker": "BBTX"
